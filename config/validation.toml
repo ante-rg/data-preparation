@@ -1,0 +1,7 @@
+# These are validation parameters, not behavioral risk thresholds.
+required_columns = ["player_id", "event_id", "event_order", "timestamp", "event_type", "game_id", "bet_amount", "win_amount", "amount", "balance_after", "funding_source"]
+known_event_types = ["ROUND", "DepositWithdraw", "UpdateBonusBalance", "FreeRound", "selfexclusevOn", "GameAction:bet", "GameAction:win"]
+funding_sources = ["REAL", "BONUS", "MIXED"]
+balance_tolerance = "0.01"
+expected_order_start = 1
+example_limit = 10

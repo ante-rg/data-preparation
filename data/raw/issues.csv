@@ -1,0 +1,2 @@
+file,player_id,event_order,timestamp,event_type,reason
+1640806322.csv,1640806322,361,2026-10-13T08:56:03Z,UpdateFreebetsAwarded,Влияние выдачи фрибета на денежный баланс не подтверждено; amount и balance_after оставлены пустыми.
