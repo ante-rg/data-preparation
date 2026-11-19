@@ -7,13 +7,14 @@ name = "gambling-behavior-research"
 version = "0.1.0"
 description = "Read-only ingestion and validation of chronological gambling research data"
 requires-python = ">=3.12"
-dependencies = ["pandas>=2.2,<4", "numpy>=1.26,<3"]
+dependencies = ["pandas>=2.2,<4", "numpy>=1.26,<3", "matplotlib>=3.8,<4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10"]
 
 [project.scripts]
 gambling-validate = "gambling_research.cli:main"
+gambling-research = "gambling_research.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

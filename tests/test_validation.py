@@ -133,7 +133,10 @@ def test_supplied_dataset_integration():
     if not (raw / "manifest.json").exists():
         pytest.skip("Research data not bundled")
     before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in raw.iterdir() if p.is_file()}
-    report = validate_dataset(load_dataset(raw))
+    from gambling_research.loader import HistoryFiles
+    ds = load_dataset(raw)
+    ds.files = HistoryFiles([p for p in ds.files.paths if p.parent == raw], raw)
+    report = validate_dataset(ds)
     assert report["overall"]["events"] == 49973
     assert report["overall"]["event_types"]["ROUND"] == 49621
     assert not report["metadata_issues"]

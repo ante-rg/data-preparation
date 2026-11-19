@@ -1,0 +1,14 @@
+# Sessions use eligible ROUND events. A gap strictly greater than the threshold
+# starts a new session. Ambiguous/unknown events and missing event_order spans
+# also break round continuity. Financial events do not extend a session.
+session_gap_minutes = [15, 30, 60]
+primary_session_gap_minutes = 30
+# Optional explicit timezone-aware bounds: [start, end). Empty = full history.
+observation_start = ""
+observation_end = ""
+
+# CSV tables always cover all eligible histories. Figures are stratified by
+# source directory, taking largest-round histories first within each directory.
+max_player_plots = 20
+# Each Markdown table is truncated; the linked CSV remains complete.
+report_row_limit = 50

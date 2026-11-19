@@ -31,3 +31,11 @@ def normalize(raw: pd.DataFrame) -> pd.DataFrame:
         if name in raw:
             result[name] = pd.Series([parser(x) for x in raw[name]], index=raw.index, dtype=object)
     return result
+
+
+def complete_round_mask(typed: pd.DataFrame, funding_sources: tuple[str, ...]) -> pd.Series:
+    """Shared ROUND eligibility for validation and downstream analysis."""
+    return (typed.event_type.eq("ROUND")
+            & typed.bet_amount.map(lambda v: v is not None and v >= 0)
+            & typed.win_amount.map(lambda v: v is not None and v >= 0)
+            & typed.game_id.ne("") & typed.funding_source.isin(funding_sources))

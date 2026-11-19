@@ -6,12 +6,12 @@ import pandas as pd
 import numpy as np
 from .config import ValidationConfig
 from .loader import Dataset, PlayerFile
-from .normalization import normalize, MONEY_COLUMNS
+from .normalization import normalize, MONEY_COLUMNS, complete_round_mask
 
 
 def validate_file(source: PlayerFile, config: ValidationConfig) -> dict:
     raw = source.raw
-    report = dict(file=source.path.name, sha256=source.sha256, rows=len(raw),
+    report = dict(file=source.source_id, sha256=source.sha256, rows=len(raw),
                   columns=source.columns, findings=[], structural_issues=source.structural_issues)
     findings = report["findings"]
     def add(code, severity, indices=None, detail=None, count=None):
@@ -67,7 +67,7 @@ def validate_file(source: PlayerFile, config: ValidationConfig) -> dict:
     report["funding_sources"] = {str(k): int(v) for k,v in raw.funding_source.value_counts().items()}
     flag("unknown_event_type", ~raw.event_type.isin(config.known_event_types), "warning", "Preserved; semantics require provider clarification")
     round_mask = raw.event_type.eq("ROUND")
-    complete = round_mask & typed.bet_amount.notna() & typed.win_amount.notna() & typed.bet_amount.map(lambda v: v is not None and v >= 0) & typed.win_amount.map(lambda v: v is not None and v >= 0) & raw.game_id.ne("") & raw.funding_source.isin(config.funding_sources)
+    complete = complete_round_mask(typed, config.funding_sources)
     report["complete_rounds"] = int(complete.sum())
     for c in ("bet_amount", "win_amount"):
         flag(f"unexpected_{c}", ~raw.event_type.isin(("ROUND", "FreeRound", "GameAction:bet", "GameAction:win")) & raw[c].ne(""), "warning")
@@ -88,21 +88,26 @@ def validate_file(source: PlayerFile, config: ValidationConfig) -> dict:
     # No initial balance is inferred. Unknown events break comparison, not filled with zero.
     residuals = []
     comparable = 0
+    balances = typed.balance_after.tolist()
+    bets = typed.bet_amount.tolist()
+    wins = typed.win_amount.tolist()
+    amounts = typed.amount.tolist()
+    types = typed.event_type.tolist()
+    complete_values = complete.tolist()
     for i in range(1, len(typed)):
-        prev, row = typed.iloc[i-1], typed.iloc[i]
-        if prev.balance_after is None or row.balance_after is None or orders[i-1] is None or orders[i] != orders[i-1]+1:
+        if balances[i-1] is None or balances[i] is None or orders[i-1] is None or orders[i] != orders[i-1]+1:
             continue
         delta = None
-        if row.event_type == "ROUND" and complete.iloc[i]:
-            delta = row.win_amount - row.bet_amount
-        elif row.event_type == "FreeRound":
-            delta = row.win_amount
-        elif row.event_type in ("DepositWithdraw", "UpdateBonusBalance"):
-            delta = row.amount
+        if types[i] == "ROUND" and complete_values[i]:
+            delta = wins[i] - bets[i]
+        elif types[i] == "FreeRound":
+            delta = wins[i]
+        elif types[i] in ("DepositWithdraw", "UpdateBonusBalance"):
+            delta = amounts[i]
         if delta is None:
             continue
         comparable += 1
-        if abs(row.balance_after - prev.balance_after - delta) > config.balance_tolerance:
+        if abs(balances[i] - balances[i-1] - delta) > config.balance_tolerance:
             residuals.append(i)
     report["balance_comparable_transitions"] = comparable
     if residuals:
@@ -110,18 +115,38 @@ def validate_file(source: PlayerFile, config: ValidationConfig) -> dict:
     return report
 
 
-def validate_dataset(dataset: Dataset, config: ValidationConfig = ValidationConfig()) -> dict:
-    reports = [validate_file(f, config) for f in dataset.files]
+def validate_dataset(dataset: Dataset, config: ValidationConfig = ValidationConfig(), progress=None) -> dict:
+    from pathlib import PurePosixPath
+    manifests = dataset.manifests or ({".": dataset.manifest} if dataset.manifest else {})
     metadata_issues = list(dataset.metadata_issues)
-    expected = {x["file"]: x for x in dataset.manifest.get("files", [])}
-    for name in sorted(set(expected) - {f.path.name for f in dataset.files}):
-        metadata_issues.append(f"Manifest history missing: {name}")
-    currencies = {}
-    global_events = Counter()
-    global_players = Counter()
-    baseline = dataset.files[0].columns if dataset.files else []
-    for source, report in zip(dataset.files, reports):
-        metadata = expected.get(source.path.name, {})
+    warnings = list(dataset.metadata_warnings)
+    expected = {}
+    owner_entries = {}
+    for owner, manifest in manifests.items():
+        for entry in manifest.get("files", []):
+            local = PurePosixPath(entry["file"])
+            if local.is_absolute() or ".." in local.parts:
+                metadata_issues.append(f"Invalid manifest reference: {owner}/{local}")
+                continue
+            name = str(PurePosixPath(owner) / local)
+            if name in expected:
+                metadata_issues.append(f"Overlapping manifest entries: {name}")
+            expected[name] = entry
+            owner_entries[name] = owner
+    mappings = {}
+    for row in dataset.currencies:
+        mappings.setdefault(row.get("file"), []).append(row)
+    currencies, global_events, global_players = Counter(), Counter(), Counter()
+    reports, event_types, findings, severities = [], Counter(), Counter(), Counter()
+    baseline = None
+    group_stats = {}
+    for index, source in enumerate(dataset.files, 1):
+        report = validate_file(source, config)
+        name = source.source_id
+        parent = str(PurePosixPath(name).parent)
+        local_issues = []
+        local_warnings = []
+        metadata = expected.get(name, {})
         report["manifest_checks"] = {k: actual == metadata[k] for k,actual in {
             "sha256": source.sha256, "events": len(source.raw),
             "completed_rounds": report.get("event_types", {}).get("ROUND", 0),
@@ -130,42 +155,70 @@ def validate_dataset(dataset: Dataset, config: ValidationConfig = ValidationConf
             "nullable_balance_events": report.get("missing_values", {}).get("balance_after", 0),
             "negative_balance_events": sum(x["count"] for x in report["findings"] if x["code"] == "negative_balance")
         }.items() if k in metadata}
-        if expected and not metadata:
-            metadata_issues.append(f"History absent from manifest: {source.path.name}")
+        if parent in manifests and name not in expected:
+            local_issues.append(f"History absent from manifest: {name}")
         if not all(report["manifest_checks"].values()):
-            metadata_issues.append(f"Manifest mismatch: {source.path.name}")
+            local_issues.append(f"Manifest mismatch: {name}")
+        if baseline is None:
+            baseline = source.columns
         if source.columns != baseline:
-            metadata_issues.append(f"Column layout differs: {source.path.name}")
-        mappings = [x for x in dataset.currencies if x.get("file") == source.path.name]
-        currency = mappings[0].get("currency") if len(mappings) == 1 else None
-        if not currency or (metadata.get("currency") and metadata["currency"] != currency) or (mappings and mappings[0].get("player_id") not in report.get("player_ids", [])):
-            metadata_issues.append(f"Missing, ambiguous or inconsistent currency mapping: {source.path.name}")
+            local_warnings.append(f"Column layout differs from first history: {name}")
+        mapping = mappings.get(name, [])
+        currency = mapping[0].get("currency") if len(mapping) == 1 else None
+        if not mapping:
+            currency = metadata.get("currency") or None
+            if not currency:
+                local_warnings.append("Currency unavailable; preserve UNKNOWN and do not pool monetary values")
+        elif not currency or len(mapping) != 1 or (metadata.get("currency") and metadata["currency"] != currency) or mapping[0].get("player_id") not in report.get("player_ids", []):
+            local_issues.append(f"Missing, ambiguous or inconsistent currency mapping: {name}")
         report["currency"] = currency
+        report["currency_status"] = "known" if currency else "unknown"
+        report["metadata_issues"] = local_issues
+        report["metadata_warnings"] = local_warnings
+        report["manifest_owner"] = owner_entries.get(name)
         report["known_wallet_issue_pending"] = metadata.get("known_wallet_issue_pending")
-        if currency:
-            currencies[currency] = currencies.get(currency, 0) + 1
+        currencies[currency or "UNKNOWN"] += 1
         global_players.update(report.get("player_ids", []))
-        if "event_id" in source.raw:
+        if "event_id" in source.raw and list(source.raw.columns).count("event_id") == 1:
             global_events.update(x for x in source.raw.event_id if x)
-    event_types = Counter()
-    findings = Counter()
-    for r in reports:
-        event_types.update(r.get("event_types", {}))
-        findings.update({x["code"]: x["count"] for x in r["findings"]})
-    severities = Counter()
-    for r in reports:
-        for finding in r["findings"]:
+        reports.append(report)
+        event_types.update(report.get("event_types", {}))
+        for finding in report["findings"]:
+            findings[finding["code"]] += finding["count"]
             severities[finding["severity"]] += finding["count"]
+        stats = group_stats.setdefault(parent, dict(files=0, events=0, completed_rounds=0))
+        stats["files"] += 1
+        stats["events"] += report["rows"]
+        stats["completed_rounds"] += report.get("event_types", {}).get("ROUND", 0)
+        if progress:
+            progress(index, len(dataset.files))
+    present = {r["file"] for r in reports}
+    for name in sorted(set(expected) - present):
+        metadata_issues.append(f"Manifest history missing: {name}")
+    for name in sorted(set(mappings)-present):
+        warnings.append(f"Currency mapping without discovered history: {name}")
+    manifest_totals = {}
+    for owner, manifest in manifests.items():
+        # Manifest totals refer to explicit membership, never all descendants.
+        members = [r for r in reports if r["manifest_owner"] == owner]
+        actuals = dict(accounts=len(members),events=sum(r["rows"] for r in members),
+                       completed_rounds=sum(r.get("event_types",{}).get("ROUND",0) for r in members))
+        checks = {k: actual==manifest[k] for k,actual in actuals.items() if k in manifest}
+        manifest_totals[owner] = checks
+        for k, passed in checks.items():
+            if not passed:
+                metadata_issues.append(f"Manifest total mismatch: {owner}: {k}")
+    local_issue_list = [x for r in reports for x in r["metadata_issues"]]
     overall = dict(finding_counts_by_severity=dict(severities), files=len(reports), events=sum(r["rows"] for r in reports),
-                   event_types=dict(event_types), findings=dict(findings), accounts_by_currency=currencies,
+                   event_types=dict(event_types), findings=dict(findings), accounts_by_currency=dict(currencies),
+                   groups=group_stats, metadata_error_files=sum(bool(r["metadata_issues"]) for r in reports),
                    duplicate_event_ids_across_dataset={k:v for k,v in global_events.items() if v>1},
                    players_in_multiple_files={k:v for k,v in global_players.items() if v>1})
-    for key, actual in [("accounts",len(reports)), ("events",overall["events"]), ("completed_rounds",event_types["ROUND"])]:
-        if key in dataset.manifest and dataset.manifest[key] != actual:
-            metadata_issues.append(f"Manifest total mismatch: {key}")
     cfg = asdict(config)
     cfg["balance_tolerance"] = str(config.balance_tolerance)
-    return dict(report_version=1, scope="Validation only; no clinical interpretation or training readiness inferred",
+    return dict(report_version=2, scope="Validation only; no clinical interpretation or training readiness inferred",
                 runtime=dict(python=platform.python_version(), pandas=pd.__version__, numpy=np.__version__),
-                configuration=cfg, overall=overall, metadata_issues=metadata_issues,
-                source_manifest=dataset.manifest, source_issues=dataset.source_issues, players=reports)
+                configuration=cfg, overall=overall, metadata_issues=metadata_issues + local_issue_list,
+                global_metadata_issues=metadata_issues, metadata_warnings=warnings,
+                source_manifest=dataset.manifest, source_manifests=manifests, manifest_total_checks=manifest_totals,
+                source_issues=dataset.source_issues, players=reports)
