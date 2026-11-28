@@ -1,0 +1,112 @@
+{
+  "bounded_raw_replay": {
+    "p1": {
+      "accounts": 6,
+      "activation_events": 6,
+      "activation_timestamp_ties": 0,
+      "activity_sessions": 75,
+      "barrier_rows": 42,
+      "eligible_f2_runs_at_24": 291,
+      "f4_modeled_rounds_30m": 17582,
+      "f4_modeled_rounds_60m": 17585,
+      "funding_blocks": 106,
+      "round_sessions": 74,
+      "rounds": 17725,
+      "scalar_histograms": 320,
+      "scalar_tallies": 4224,
+      "source_events": 17889
+    },
+    "p2": {
+      "accounts": 6,
+      "activation_events": 12,
+      "activation_timestamp_ties": 0,
+      "activity_sessions": 139,
+      "barrier_rows": 27,
+      "eligible_f2_runs_at_24": 627,
+      "f4_modeled_rounds_30m": 43503,
+      "f4_modeled_rounds_60m": 43508,
+      "funding_blocks": 214,
+      "round_sessions": 138,
+      "rounds": 43741,
+      "scalar_histograms": 342,
+      "scalar_tallies": 4483,
+      "source_events": 43974
+    }
+  },
+  "manual_fixtures": {
+    "clock_ties_finance_bridge_and_censoring": {
+      "activation_events": 3,
+      "activation_timestamp_ties": 1,
+      "activity_sessions": 4,
+      "barrier_rows": 2,
+      "eligible_f2_runs_at_24": 0,
+      "f4_modeled_rounds_30m": 0,
+      "f4_modeled_rounds_60m": 0,
+      "funding_blocks": 7,
+      "round_sessions": 5,
+      "rounds": 7,
+      "scalar_histograms": 68,
+      "scalar_tallies": 879,
+      "source_events": 13
+    },
+    "f2_zeros_and_f4_split_thresholds": {
+      "activation_events": 0,
+      "activation_timestamp_ties": 0,
+      "activity_sessions": 1,
+      "barrier_rows": 0,
+      "eligible_f2_runs_at_24": 7,
+      "f4_modeled_rounds_30m": 93,
+      "f4_modeled_rounds_60m": 94,
+      "funding_blocks": 2,
+      "round_sessions": 1,
+      "rounds": 96,
+      "scalar_histograms": 46,
+      "scalar_tallies": 613,
+      "source_events": 96
+    },
+    "left_right_activity_without_rounds": {
+      "activation_events": 1,
+      "activation_timestamp_ties": 1,
+      "activity_sessions": 2,
+      "barrier_rows": 1,
+      "eligible_f2_runs_at_24": 0,
+      "f4_modeled_rounds_30m": 0,
+      "f4_modeled_rounds_60m": 0,
+      "funding_blocks": 0,
+      "round_sessions": 0,
+      "rounds": 0,
+      "scalar_histograms": 38,
+      "scalar_tallies": 127,
+      "source_events": 9
+    }
+  },
+  "population_reconciliation": {
+    "aggregate_cell_totals_matched": 1417,
+    "by_package": {
+      "p1": {
+        "comparator_sessions": 58615,
+        "historical_comparator_histograms_matched": 3,
+        "outcome_rows_reconciled": 1474,
+        "quantile_and_summary_fields_matched": 1044,
+        "source_hash_references_reconciled": 4532
+      },
+      "p2": {
+        "comparator_sessions": 49080,
+        "historical_comparator_histograms_matched": 3,
+        "outcome_rows_reconciled": 1736,
+        "quantile_and_summary_fields_matched": 1044,
+        "source_hash_references_reconciled": 5468
+      }
+    },
+    "checkpoint_hashes_matched": 2,
+    "merged_quantile_and_summary_fields_matched": 1044,
+    "source_snapshot_hashes_matched": 26,
+    "statistics_sha256": "8675aaa79b0d72f5f741c4bb90f8369a0f5912fe7b54d5548f6a20bbe6118186"
+  },
+  "verdict": "pass within descriptive architecture preflight scope",
+  "verification_limits": [
+    "Independent raw replay used 12 histories, with full-population checks using frozen validation and EDA evidence.",
+    "Activity sessions and transitions are conditional on observed rows and the declared continuity policy.",
+    "The preflight provides F2/F4 structural bounds and leaves prospective availability unresolved."
+  ]
+}

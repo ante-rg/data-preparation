@@ -1,0 +1,1 @@
+../artifacts/docs/game_aware_stake_change_report.md

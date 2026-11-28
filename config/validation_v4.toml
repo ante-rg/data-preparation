@@ -1,0 +1,10 @@
+# Provider v4 profile: event names documented in p1/p2 README files.
+# Recognized does not mean usable for ROUND metrics or full wallet reconciliation.
+# No action regrouping, inferred missing amounts, or filename-derived target labels.
+# These are validation parameters, not behavioral risk thresholds.
+required_columns = ["player_id", "event_id", "event_order", "timestamp", "event_type", "game_id", "bet_amount", "win_amount", "amount", "balance_after", "funding_source"]
+known_event_types = ["ROUND", "DepositWithdraw", "UpdateBonusBalance", "FreeRound", "selfexclusevOn", "GameAction:bet", "GameAction:win", "GameAction:fbbet", "GameAction:fbwin", "BalanceCorrection", "balance_reconciliation", "WithdrawalReserved", "WithdrawalCancelled", "FreeRoundChanged", "BetRefund", "WithdrawalCorrection", "TournamentFee", "TournamentPrize", "FreeBetAwarded"]
+funding_sources = ["REAL", "BONUS", "MIXED"]
+balance_tolerance = "0.01"
+expected_order_start = 1
+example_limit = 10

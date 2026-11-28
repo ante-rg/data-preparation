@@ -1,0 +1,47 @@
+# Experimental game-aware session F1
+
+The owner accepted Post-F4 Documentation and Environment Stabilization and authorized this bounded retrospective comparison on the exact 240-account Training pilot. The accepted control is `F1/session-behavior-v1`. The alternative is `F1/session-behavior-game-aware-v1`. Carry forward every original feature with exact value, null, zero, type and ordered-key parity. The [preimplementation impact inventory](f1_game_aware_impact_inventory.json) maps all 156 intrinsic and 213 transition definitions. Game composition can inform interpretation of a stake response while recorded monetary exposure remains an independent measurement.
+
+## Source and direct comparisons
+
+Use the authenticated Training loader and accepted common session, block and link references. Resolve exact observed source game IDs at eligible round positions. Funding and conservative continuity are inherited from those references. Raw game IDs are internal. Same-game and cross-game adjacent opportunities only use successive rounds within each common block. The first round of each block has no predecessor. Unavailable absolute and relative calculations are diagnosed separately.
+
+For compatible stakes with origin `b` and destination `a`, the signed monetary change is `(a − b) × frozen FX rate`. Its sign in native amounts also distinguishes increases, decreases and exact equality when EUR conversion is unavailable. The signed relative change is `(a − b) / b` for `b > 0`. Evaluate threshold tests before any quantization. Cross-game primary thresholds are inclusive at EUR 1 and 0.50. Sensitivity thresholds are inclusive at EUR 0.20 and 0.25. Both tests must pass. Distinguish single passes, observed joint failures and unavailable axes. Below-threshold nonzero movement remains a change. These provisional conditions carry the same descriptive meaning as the approved F3 thresholds.
+
+## Trigger responses
+
+Keep the accepted loss and 10× significant-win triggers and the existing ten-round block-local response windows. Strict same-game windows are bounded by the contiguous run containing the trigger, including the preceding side for paired pre/post analysis. A return after an intervening game begins a new run. Within each funding and trigger group, count complete, positive partial and zero responses separately. Original and strict response changes use the signed comparison of the following mean with trigger stake. For original windows, the post-side topology includes the edge from trigger to first following round. Distinct games and switch counts for complete pre/post windows can additionally include the pre-side and both edges at the trigger. Compare pre/post compositions by exact game-round proportions. Unavailable pre/post windows carry null composition comparisons.
+
+On two complete pre/post windows, take each shared game's means and compare them individually. Use the same pre-window game-round weights on both sides, normalized by the number of pre-window rounds in shared games. The controlled relative difference uses the positive weighted pre-window mean. Report both endpoint coverage shares and shared-game counts. Compare unrestricted and controlled changes on the same trigger population with an available pair of estimates for the scale reported. No cross-game threshold applies to window means. The normalized origin weights estimate a change conditional on the shared games. Destination weights or pooled weights would define different standardizations, and omitted games can materially change the comparison.
+
+## Financial responses
+
+Use accepted in-session prefixes, deposit resets, bonus-credit events, common adjacent links, link-owned context and terminal eligibility. Preserve associations separately from observed compatible gaming, availability of the originally scoped stake pair, game equality, and threshold results. Within-session stake endpoints use the losing round and the first subsequent round in the same common block. This is the accepted deposit endpoint and the stated same-block scope for a supplementary bonus-credit response. The accepted within-session bonus-credit count and follow-up fields had no numerical stake response. Direct cross-session endpoints use the final origin losing round and the first same-funding destination round under the accepted scan, including preservation of a financial-only destination with an observed association. Endpoint game inequality cannot establish how many switches occurred in an intersession gap.
+
+## Link composition and transitions
+
+For each funding on each eligible link, compare observed origin and destination game sets. Count each set, the intersection, destination-only games and origin-only games. Jaccard is intersection size divided by union size, with a null for an empty union. Round coverage is shared-game rounds divided by all eligible funding rounds at each endpoint. A destination-only game is new relative to the origin session. Controlled monetary and relative changes use the same origin-round weighting as the paired trigger analysis. Unrestricted mean changes use both complete endpoint collections. Only the intersection supports the controlled estimate. Intrinsic state changes use signed destination minus origin, before export rounding, with null if an endpoint is unavailable. Direct link descriptors remain distinct from intrinsic state differences.
+
+## Historical context
+
+Use strictly earlier eligible observations for the account, destination game and funding, including earlier sessions. Track first observed visit across funding separately from a same-funding history below 20 stakes. Freeze the historical reference before the destination observation and use linearly interpolated P25, median, P75 and P95. Use the positive prior median for relative deviation. The IQR is inclusive and P95 exceedance is strict. Report retrospective persistence at complete 1-, 5- and 10-round destination-run windows using the median and the frozen reference, with incomplete windows explicit. Link-local financial persistence is bounded by the authorized destination session and its current block and contiguous game run. Historical results are separately identified and excluded from intrinsic and transition predictors.
+
+## Deliverables and scope
+
+Publish the four aligned family tables through the existing publisher with new dictionaries, a versioned original-to-candidate mapping, analytical evidence and verified read-back. Keep restricted account-level evidence under ignored processed data. Candidate predictor promotion is limited to complementary measures of adjacency, strict trigger response and direct link composition, with detailed funding and threshold evidence in coverage and comparative results. There is no final representation selection or outcome-based tuning. AUD-01, AUD-02 and AUD-11 remain open.
+
+### Promoted descriptors
+
+Each funding category contributes the following seven intrinsic predictors. Their signed endpoint differences use the same funding and definition at both ends.
+
+| Descriptor | Formula and measured population |
+| --- | --- |
+| Same-game adjacent stake change fraction | Native stake increases and decreases divided by same-game adjacent pairs with both stakes observed. |
+| Primary cross-game increase fraction | Cross-game increases meeting both primary axes divided by cross-game pairs with both axes available. |
+| Primary cross-game decrease fraction | Cross-game decreases meeting both primary axes divided by cross-game pairs with both axes available. |
+| Strict complete loss or significant-win response | For each trigger family, the mean of `(following mean stake − trigger stake) / trigger stake` across uninterrupted, same-game complete responses. |
+| Matched pre/post loss or significant-win response | For each trigger family, the mean of the controlled relative difference across complete pairs with shared games and positive weighted origin mean. |
+
+The two direct-link predictors per funding are observed game-set Jaccard and the relative fixed-origin-weight shared-game change. They measure linked composition and observed within-game movement. Unavailable denominators remain null and measured zeros remain zero. The generated dictionary identifies each funding, scope, source requirement, numerator, denominator, units, and null and zero rules. The predictors complement F0's stake and activity summaries, F2's numerical sequence characteristics, F3's token patterns and F4's modeled states. Signed-EUR summaries in analytical coverage are computed before their final Float64 serialization. No new intrinsic EUR feature enters the endpoint subtraction.
+
+The detailed adjacency frequencies and thresholds, trigger window compositions and availability, and all financial game comparisons remain coverage or analytical evidence. The historical-context ledger stores cross-game destinations with synthetic research keys, source positions and one entry per observed opportunity. Game IDs stay internal to the source resolver. Repeated financial associations may share the same endpoint pair. A restricted historical row shows the compatible direct comparison, prior sample and interpolated quantiles when available, and the complete or incomplete status at each persistence width. Value and classification calculations use exact rational arithmetic. The order-statistic implementation may allocate price coordinates from the account's admitted history, but only strictly earlier observation counts are included in a reference.

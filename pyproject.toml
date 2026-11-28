@@ -7,14 +7,23 @@ name = "gambling-behavior-research"
 version = "0.1.0"
 description = "Read-only ingestion and validation of chronological gambling research data"
 requires-python = ">=3.12"
-dependencies = ["pandas>=2.2,<4", "numpy>=1.26,<3", "matplotlib>=3.8,<4"]
+dependencies = ["pandas>=2.2,<4", "numpy>=1.26,<3", "matplotlib>=3.8,<4", "pycatch22==1.0.2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10"]
+common = ["pyarrow==26.0.1"]
+f4 = [
+    "hmmlearn==0.3.3",
+    "scipy==1.16.3",
+    "scikit-learn==1.7.2",
+    "joblib==1.5.2",
+    "threadpoolctl==3.6.0",
+]
 
 [project.scripts]
 gambling-validate = "gambling_research.cli:main"
 gambling-research = "gambling_research.cli:main"
+gambling-features = "gambling_research.features.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

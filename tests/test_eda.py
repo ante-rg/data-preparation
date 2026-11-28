@@ -56,7 +56,7 @@ def test_financial_scopes_and_exact_arithmetic(tmp_path):
 
 def test_session_threshold_and_singletons(tmp_path):
     _, ds = dataset(tmp_path, rounds_at([0,10,40,71]))
-    _, tables = analyze(ds)
+    _, tables = analyze(ds, EDAConfig(export_event_intervals=True))
     sensitivity = {r["gap_minutes"]: r for r in tables["session_sensitivity"]}
     assert [sensitivity[g]["sessions"] for g in [15,30,60]] == [3,2,1]
     sessions = [r for r in tables["sessions"] if r["gap_minutes"] == 30]
@@ -73,7 +73,7 @@ def test_ambiguous_event_and_missing_orders_break_continuity(tmp_path):
     _, ds = dataset(tmp_path, rows)
     _, tables = analyze(ds)
     assert all(r["sessions"] == 3 for r in tables["session_sensitivity"])
-    assert not tables["round_intervals"]
+    assert tables["gap_summary"][0]["included_pairs"] == 0
     assert tables["exclusions"][0]["reason"] == "ambiguous_game_action"
 
 
@@ -84,7 +84,7 @@ def test_exclusive_window_and_future_append_invariance(tmp_path):
     _, before = analyze(ds, config)
     write_history(raw, rows + [rounds_at([100])[0] | dict(event_id="future",event_order="4")])
     _, after = analyze(load_dataset(raw), config)
-    for name in ["round_financials","transactions","sessions","session_financials","daily_activity","round_intervals"]:
+    for name in ["round_financials","transactions","sessions","session_financials","daily_activity","gap_summary","window_coverage","window_financials"]:
         assert before[name] == after[name]
     assert before["coverage"][0]["eligible_rounds"] == 2
 

@@ -1,0 +1,147 @@
+{
+  "version": "full-population-adaptation-proposal-v1",
+  "status": "proposal_requiring_owner_authorization",
+  "lock_sha256": "d97d005609a6cdf2617f9fab9da5dec4062a19d4d54a7f19f59c57d9a2aa72c6",
+  "items": [
+    {
+      "id": "dataset-scope-and-membership",
+      "stages": ["A", "I", "J", "K"],
+      "entry_points": [
+        "audit/session_split_prepare.py",
+        "src/gambling_research/features/common_split.py",
+        "audit/common_session_pilot.py"
+      ],
+      "pilot_assumption": "The reproducibility script binds the reviewed provider-v4 preflight and exposure evidence. The common pilot uses a locked Training-only loader and a deterministic package and file-size stratified sample capped at 240 accounts.",
+      "required_adaptation": "Authenticate the existing complete lock and explicitly map each authorized command to one exact roster projection. Enforce the allowlist before resolving a source path. Parameterize source roots, destination, identity handle, provider contract fingerprints and access grants. Keep the historical lock creation and pilot sample commands.",
+      "acceptance": "Each partition yields exactly its existing membership in canonical order. Synthetic wrong partition and changed or escaped source paths fail before a history is opened."
+    },
+    {
+      "id": "common-topology-and-publication",
+      "stages": ["A", "B", "I", "J", "K"],
+      "entry_points": [
+        "audit/common_session_pilot.py",
+        "src/gambling_research/features/common_data.py",
+        "src/gambling_research/features/common_parquet.py",
+        "src/gambling_research/features/activity_topology.py",
+        "src/gambling_research/identity.py"
+      ],
+      "pilot_assumption": "The pilot writes scope training_only_pilot. Common membership checks for that scope allow up to 240 and enforce train; the full read decodes complete tables, while account checks retain global key sets.",
+      "required_adaptation": "Admit one account at a time with existing source/order/currency semantics. Stream authenticated partition-bound typed shards and disk-backed ordered key and uniqueness checks. Scope validation must handle the complete authorized partition explicitly. Derive all row counts, retaining financial-only sessions and ineligible link evidence separately.",
+      "acceptance": "Ordered state, gaming block, context and complete adjacent link keys replay against the baseline for deterministic sample accounts and every stored shard. No reader can materialize an account outside the declared matched partition."
+    },
+    {
+      "id": "family-alignment-and-materialization",
+      "stages": ["C", "D", "G", "I", "J", "K"],
+      "entry_points": [
+        "src/gambling_research/features/family_publication.py",
+        "src/gambling_research/features/common_parquet.py",
+        "src/gambling_research/features/publication.py"
+      ],
+      "pilot_assumption": "Family publication reads verified common projections and physical tables as complete in-memory Arrow values, with one four-table payload per generation. Reader callers supply the existing table specs.",
+      "required_adaptation": "Add a separate population generation contract for bounded verified Parquet batches and partition/shard manifests. Use dynamic ordered schema from exact variant dependencies and compare keys to pinned common bytes. Pin role dictionaries, split and ordered-key hashes; expose partition-scoped materialization and explicit provenance.",
+      "acceptance": "Sharded and unsharded results are exactly equivalent on an authorized pilot, including types/keys/nullable semantics. Corruption, wrong manifest, wrong common projection and partial generation tests fail safely."
+    },
+    {
+      "id": "f0",
+      "stages": ["C", "G", "J"],
+      "entry_points": [
+        "audit/f0_session_pilot.py",
+        "src/gambling_research/features/f0_state.py",
+        "src/gambling_research/features/f0_transition.py"
+      ],
+      "pilot_assumption": "The audit runner pins pilot location, common, lock and roster hashes, 240 players, 2,083 sessions, 3,231 blocks, 1,843 candidate links, 1,807 eligible links, source event/round counts and 19 financial-only sessions.",
+      "required_adaptation": "Use explicit DatasetScope and CommonBinding, calculate per account, derive all aligned grid and diagnostic counts from common, preserve 66/117 predictors and unrounded arithmetic until existing export rounding.",
+      "acceptance": "Exact parity with the accepted F0 generation on identical pilot inputs, preserved positive-origin denominators and restricted source diagnostics."
+    },
+    {
+      "id": "f1-control-game-and-history",
+      "stages": ["C", "G", "J"],
+      "entry_points": [
+        "audit/f1_session_pilot.py",
+        "audit/f1_game_aware_pilot.py",
+        "audit/f1_game_aware_analysis.py",
+        "audit/game_stake_pilot.py",
+        "src/gambling_research/features/f1_game_history.py",
+        "src/gambling_research/features/f1_game_links.py",
+        "src/gambling_research/features/f1_game_pairs.py",
+        "src/gambling_research/features/f1_game_responses.py"
+      ],
+      "pilot_assumption": "Control pins accepted F0 and common generations. The game-aware runner pins control, game-stake and maintenance artifacts, inherits the pilot roster and validates expected cross-game pair and source counts.",
+      "required_adaptation": "Bind the corresponding common/shard and control schema/content rather than historical pins. Compute original and supplemental response/link evidence in one account traversal where possible. Keep chronology-preserving history apart. If a superset projection is authorized, give each logical representation its own pinned order, rules, schema and verification evidence.",
+      "acceptance": "Exact original predictor and coverage parity with an independent F1 control evaluation, game-aware and history values verified independently, no crossing of scope, chronology, game/funding or link boundaries."
+    },
+    {
+      "id": "f2-cache-and-variant-io",
+      "stages": ["D", "G", "J"],
+      "entry_points": [
+        "audit/f2_session_pilot.py",
+        "src/gambling_research/features/f2_session_cache.py",
+        "src/gambling_research/features/f2_session_signals.py",
+        "src/gambling_research/features/f2_session_matrices.py"
+      ],
+      "pilot_assumption": "Pilot input and accepted reference pins bind the one cache. The runner reads all cache rows into Python and builds all six analytical matrices together. The verified cache fingerprint includes fixed backend wrapper and version.",
+      "required_adaptation": "Key cache and representation manifests to authorized partition, common and hashed run with immutable policy and version. Stream by account or indexed shard; combine same-run estimates once across compatible policies, with separate scoring, aggregation and coverage per approved variant.",
+      "acceptance": "Pilot data are reproduced against all selected aggregation policies with identical eligible-run and finite counts, nullable states and signed transitions. Spill and restart preserve cache identities."
+    },
+    {
+      "id": "f3-discovery-scoring-and-aliases",
+      "stages": ["E", "G", "I", "J"],
+      "entry_points": [
+        "audit/f3_session_pilot.py",
+        "src/gambling_research/features/f3_session_mining.py",
+        "src/gambling_research/features/f3_session_tokens.py",
+        "src/gambling_research/features/f3_session_matrices.py",
+        "src/gambling_research/features/f3_v2_mining.py",
+        "src/gambling_research/features/f3_v2_pilot.py"
+      ],
+      "pilot_assumption": "The runner uses fixed baseline pins, exact 192/48 discovery/application, pilot source paths and six fixed job definitions. The pilot's four primary/sensitivity pairs match vocabulary and payload bytes. Pilot token and candidate checkpoints are not population fit dependencies.",
+      "required_adaptation": "Discover with all authorized locked Training accounts and exact global unique-account support. Bind safe output/resource limits, stability inputs, rank and vocabulary sizes. Checkpoint token partitions and exact candidate evidence with support unions. Compute schemas from realized ordered vocabularies. Require explicit same-input equivalence proof per primary/sensitivity pair before resolving a population alias.",
+      "acceptance": "Deterministic support/ranking, held-out accounts never enter discovery, frozen scorer results equivalent across shard boundaries and matching scope, and removed motifs represented as unsupported instead of negative indicators."
+    },
+    {
+      "id": "f4-grouped-fit-and-dynamic-state-schema",
+      "stages": ["F", "G", "I", "J"],
+      "entry_points": [
+        "audit/f4_session_pilot.py",
+        "src/gambling_research/features/f4_session_data.py",
+        "src/gambling_research/features/f4_session_fit.py",
+        "src/gambling_research/features/f4_session_matrices.py",
+        "src/gambling_research/features/f4_pilot.py",
+        "src/gambling_research/features/f4_sampling.py"
+      ],
+      "pilot_assumption": "The runner imports the validated F3 pilot split, F3/game and common fingerprints, and exact 192/48 counts. Three successful publications instantiate table_specs(2). Pilot marker extraction assumes a two-state selected model and pilot state IDs.",
+      "required_adaptation": "Use explicit locked Training fit scope with account grouped folds independent of vocabulary discovery. Bind model candidates and sampled sequences to exact scope and approved caps. Freeze the actual state count, exact state order, transformation and GMM comparator. Use the existing parameterized table_specs with that selected count; rebind markers and verify state aliases only against the new exact frozen dependency.",
+      "acceptance": "Independent folds, sample and training memberships verified; frozen inference has no fit or update path; variable K tested across schemas and coverage; an incompatible state or alignment fails clearly."
+    },
+    {
+      "id": "marker-dependencies-calibration-and-reader",
+      "stages": ["H", "I", "J", "K"],
+      "entry_points": [
+        "audit/marker_phase_a_inputs.py",
+        "audit/behavioral_marker_phase_b.py",
+        "audit/behavioral_marker_review_amendment.py",
+        "audit/marker_phase_b_f01.py",
+        "audit/marker_phase_b_f234.py",
+        "src/gambling_research/features/marker_publication.py"
+      ],
+      "pilot_assumption": "Pilot readers authenticate pinned numerical generations, Phase A sensitivity evidence and exact account counts. Population rules are the 192-discovery-account pilot freeze. F3 and F4 aliases bind exact pilot vocabulary/model and values.",
+      "required_adaptation": "Load only approved source roles from frozen family/shard schemas. Recalibrate approved descriptors on the complete locked Training scope with equal-account weighting. Bind scope, thresholds and tie/support evidence to immutable registry and representation identities. Evaluate the same frozen registry on application, with separate history evaluability and unsupported motif/model states. Reestablish alias compatibility rather than importing pilot equivalences.",
+      "acceptance": "All common grids complete, marker domain is nullable int8 0/1, null reasons and exact fit-only cutoffs independently verified, model/vocabulary mismatch rejects stale aliases, and markers preserve past-only historical windows."
+    },
+    {
+      "id": "release-gating-recovery-and-dependency-closure",
+      "stages": ["A", "I", "J", "K"],
+      "entry_points": [
+        "src/gambling_research/runtime.py",
+        "src/gambling_research/features/publication.py",
+        "src/gambling_research/features/common_parquet.py",
+        "src/gambling_research/features/family_publication.py",
+        "src/gambling_research/features/marker_publication.py",
+        "requirements-research.txt"
+      ],
+      "pilot_assumption": "Individual pilot runners have dedicated paths and manifests but no unified production permission gate, per-shard stage inputs or release activation pointer. Their import closure includes legacy wrappers and protected historical paths.",
+      "required_adaptation": "Provide plan/run/verify interfaces with restricted roots, atomic immutable release-generation activation, failure-safe hash-bound checkpoints and cumulative resource telemetry. Provide unified family/representation/scope/partition reading and separate controlled outcome access. Preserve all legacy imports, histories and provenance paths that remain active dependencies.",
+      "acceptance": "Readback, dependency and API contract tests cover all approved releases, interrupted writes, typed roles and disallowed partitions before read. Reproduce archived-to-active dependency closure before any future approved migration."
+    }
+  ]
+}

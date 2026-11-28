@@ -1,7 +1,8 @@
 from .coverage import PlayerView
+from .gaps import round_gaps
 
 
-def activity_tables(view: PlayerView) -> tuple[list[dict], list[dict], list[dict]]:
+def activity_tables(view: PlayerView, include_intervals: bool = False) -> tuple[list[dict], list[dict], list[dict]]:
     daily = {}
     for row in view.events.itertuples():
         date = row.timestamp.date().isoformat()
@@ -16,11 +17,8 @@ def activity_tables(view: PlayerView) -> tuple[list[dict], list[dict], list[dict
     for hour in range(24):
         hourly.append(view.keys | dict(hour_utc=hour, rounds=sum(t.hour == hour for t in view.rounds.timestamp)))
     intervals = []
-    previous = None
-    # itertuples renames underscore-prefixed columns, so use records here.
-    for row in view.rounds.to_dict("records"):
-        if previous and row["_segment"] == previous["_segment"]:
-            intervals.append(view.keys | dict(previous_event_id=previous["event_id"], event_id=row["event_id"],
-                gap_seconds=(row["timestamp"]-previous["timestamp"]).total_seconds()))
-        previous = row
+    if include_intervals:
+        ids = view.rounds.event_id.tolist()
+        intervals = [view.keys | dict(previous_event_id=ids[a],event_id=ids[b],gap_seconds=gap)
+                     for a,b,gap in round_gaps(view)]
     return list(daily.values()), hourly, intervals

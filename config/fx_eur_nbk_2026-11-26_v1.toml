@@ -1,0 +1,46 @@
+# Frozen nominal EUR scale for retrospective session research.
+schema_version = 1
+version = "eur-nbk-2026-11-26-v1"
+reference_currency = "EUR"
+direction = "eur_per_native_unit"
+rate_date = 2026-11-26
+retrieved_on_utc = 2026-11-25
+source = "National Bank of Kazakhstan, Daily Official (market) Foreign Exchange Rates"
+source_url = "https://nationalbank.kz/en/exchangerates/ezhednevnye-oficialnye-rynochnye-kursy-valyut"
+coefficient_precision = 34
+coefficient_rounding = "ROUND_HALF_EVEN"
+
+# EUR per one native unit. Each coefficient is frozen as decimal text.
+[rates]
+AUD = "0.6006101208278502213183395142959684"
+BRL = "0.1546835745902619930613709773896399"
+CAD = "0.6401483431032420145950472544562747"
+CHF = "1.098556446145870718187981018463134"
+DKK = "0.1338078717549946165809307333413088"
+EUR = "1"
+IDR = "0.00004992622722016190134386090840212147"
+KZT = "0.001993858914543206922678151294014436"
+MXN = "0.04659648283287474578298839574111736"
+NOK = "0.09273437811540455397376081668461140"
+PLN = "0.2231128125373848546476851298002153"
+RUB = "0.01110579415400566255931730270766041"
+TRY = "0.01804442317661602265023726921083064"
+UAH = "0.02019779080432268612672967260836623"
+USD = "0.9143238824420783985325198388961997"
+
+# Observed KZT quotes by lot size. The local KZT-to-KZT leg is exactly 1.
+[published_quotes]
+AUD = { units = 1, kzt = "301.23" }
+BRL = { units = 1, kzt = "77.58" }
+CAD = { units = 1, kzt = "321.06" }
+CHF = { units = 1, kzt = "550.97" }
+DKK = { units = 1, kzt = "67.11" }
+EUR = { units = 1, kzt = "501.54" }
+IDR = { units = 1000, kzt = "25.04" }
+MXN = { units = 1, kzt = "23.37" }
+NOK = { units = 1, kzt = "46.51" }
+PLN = { units = 1, kzt = "111.9" }
+RUB = { units = 1, kzt = "5.57" }
+TRY = { units = 1, kzt = "9.05" }
+UAH = { units = 1, kzt = "10.13" }
+USD = { units = 1, kzt = "458.57" }

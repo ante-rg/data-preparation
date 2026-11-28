@@ -1,0 +1,87 @@
+{
+  "accepted_phase_b": {
+    "independent_receipt_sha256": "bf36742ef6d3e2af3d299e95168d61243342d97ef4b59492842ff2d9b184bbbb",
+    "manifest_sha256": "deaf67abe76aa798f6c24abdfa956a1e33561e16ac85f253cdf38e18a2da13b4",
+    "selection_sha256": "de5587b44de8157dd221737184c23eba7722ba8b176ed24f0ec833bc0270c1c2"
+  },
+  "demotions": {
+    "F1.state.LONG_LOSS_STREAK.MIXED": {
+      "disposition": "deferred_until_full_training_evidence",
+      "funding_scope": "MIXED",
+      "operator": ">=",
+      "pool_other_funding": false,
+      "retain_descriptive_pilot_evidence": true,
+      "threshold": 1
+    }
+  },
+  "population_calibration_changed": false,
+  "promotions": {
+    "F1": {
+      "eligible_common_links_only": true,
+      "funding": [
+        "REAL",
+        "BONUS",
+        "MIXED"
+      ],
+      "minimum_shared_games": 1,
+      "minimum_shared_round_share_each_endpoint": 0.5,
+      "observation_scope": "transition",
+      "positive_weighted_origin_required": true,
+      "preserve_unrestricted_comparison": true,
+      "representation": "F1/session-behavior-game-aware-v1",
+      "retained_sensitivity_shared_round_shares": [
+        0.0,
+        0.8
+      ],
+      "rule_thresholds": {
+        "GAME_CONTROLLED_STAKE_DECREASE": {
+          "operator": "<=",
+          "threshold": -0.25
+        },
+        "GAME_CONTROLLED_STAKE_INCREASE": {
+          "operator": ">=",
+          "threshold": 0.25
+        }
+      },
+      "weighting": "fixed_origin_weights_within_shared_games"
+    },
+    "F4": {
+      "bind_exact_frozen_model": true,
+      "funding": "PUBLISHED_CROSS_FUNDING_AGGREGATE",
+      "minimum_modeled_edges_each_endpoint": 4,
+      "minimum_modeled_eligible_fraction_each_endpoint": 0.5,
+      "minimum_modeled_rounds_each_endpoint": 50,
+      "representations": [
+        "F4-A1",
+        "F4-A2",
+        "F4-B2"
+      ],
+      "rule_thresholds": {
+        "HIGH_STATE_SWITCHING": {
+          "operator": ">=",
+          "scope": "state",
+          "threshold": 0.1
+        },
+        "STATE_SWITCHING_DECREASE": {
+          "operator": "<=",
+          "scope": "transition",
+          "threshold": -0.1
+        },
+        "STATE_SWITCHING_INCREASE": {
+          "operator": ">=",
+          "scope": "transition",
+          "threshold": 0.1
+        }
+      },
+      "within_fragment_edges_only": true
+    }
+  },
+  "scope": "locked_training_pilot",
+  "unchanged_deferred_or_unsupported": [
+    "Insufficiently supported personal F2 and F4 markers",
+    "Individual trigger-magnitude markers without a verified source",
+    "Unverified directional pNN40 markers",
+    "Other sparse or semantically unsupported definitions"
+  ],
+  "version": "behavioral-markers-phase-b-amended-v1"
+}

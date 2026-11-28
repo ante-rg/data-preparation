@@ -1,0 +1,35 @@
+{
+  "version": "population-portfolio-v1",
+  "approval": "Owner authorization for bounded population extraction and Training-only profiling, 2026-11-27",
+  "comparison": "Independent retrospective feature families on shared state and eligible adjacent-link keys",
+  "operation_defaults": {
+    "observation_scopes": ["state", "transition"],
+    "common_dependency": "authenticated population CommonBinding",
+    "marker_dependency": "approved amended pilot policy with explicit authenticated descriptor, source, coverage and learned bindings",
+    "alias_policy": "independent physical representation unless an exact explicitly authenticated projection or alias is specified"
+  },
+  "representations": [
+    {"id": "F0/session-aggregates-v1", "family": "F0", "role": "recommended", "schema_factory": "F0_SPECS", "fit": null, "dependencies": ["common", "fx"]},
+    {"id": "F1/session-behavior-game-aware-v1", "family": "F1", "role": "recommended", "schema_factory": "F1_GAME_SPECS", "fit": null, "dependencies": ["common", "fx", "behavioral_config"]},
+    {"id": "F1/session-behavior-v1", "family": "F1", "role": "alternative", "schema_factory": "F1_CONTROL_SPECS", "fit": null, "dependencies": ["common", "fx", "behavioral_config", "independent_original_control"], "projection": "ordered exact original schema from game-aware superset after independent value and coverage parity"},
+    {"id": "F2-A1", "family": "F2", "role": "alternative", "schema_factory": "f2_session_matrices.table_specs", "fit": null, "dependencies": ["common", "shared_f2_run_cache"]},
+    {"id": "F2-A2", "family": "F2", "role": "recommended", "schema_factory": "f2_session_matrices.table_specs", "fit": null, "dependencies": ["common", "shared_f2_run_cache"]},
+    {"id": "F2-A3", "family": "F2", "role": "alternative", "schema_factory": "f2_session_matrices.table_specs", "fit": null, "dependencies": ["common", "shared_f2_run_cache"]},
+    {"id": "F2-B1", "family": "F2", "role": "alternative", "schema_factory": "f2_session_matrices.table_specs", "fit": null, "dependencies": ["common", "shared_f2_run_cache"]},
+    {"id": "F2-B2", "family": "F2", "role": "alternative", "schema_factory": "f2_session_matrices.table_specs", "fit": null, "dependencies": ["common", "shared_f2_run_cache"]},
+    {"id": "F2-B3", "family": "F2", "role": "alternative", "schema_factory": "f2_session_matrices.table_specs", "fit": null, "dependencies": ["common", "shared_f2_run_cache"]},
+    {"id": "F3-A1", "family": "F3", "role": "alternative", "schema_factory": "f3_session_matrices.table_specs(ordered_vocabulary)", "fit": "training_account_support_discovery", "dependencies": ["common", "tokens", "frozen_vocabulary"]},
+    {"id": "F3-A2", "family": "F3", "role": "recommended", "schema_factory": "f3_session_matrices.table_specs(ordered_vocabulary)", "fit": "training_account_support_discovery", "dependencies": ["common", "tokens", "frozen_vocabulary"]},
+    {"id": "F3-A4", "family": "F3", "role": "alternative", "schema_factory": "f3_session_matrices.table_specs(ordered_vocabulary)", "fit": "training_account_support_discovery", "dependencies": ["common", "tokens", "frozen_vocabulary"]},
+    {"id": "F3-B2", "family": "F3", "role": "alternative", "schema_factory": "f3_session_matrices.table_specs(ordered_vocabulary)", "fit": "training_account_support_discovery", "dependencies": ["common", "tokens", "frozen_vocabulary"]},
+    {"id": "F3-B4", "family": "F3", "role": "alternative", "schema_factory": "f3_session_matrices.table_specs(ordered_vocabulary)", "fit": "training_account_support_discovery", "dependencies": ["common", "tokens", "frozen_vocabulary"]},
+    {"id": "F3-B2-S", "family": "F3", "role": "conditional", "schema_factory": "f3_session_matrices.table_specs(ordered_vocabulary)", "fit": "paired_training_discovery", "dependencies": ["common", "sensitivity_tokens", "frozen_vocabulary"], "projection": "independent identity pending full-Training evidence"},
+    {"id": "F3-B4-S", "family": "F3", "role": "conditional", "schema_factory": "f3_session_matrices.table_specs(ordered_vocabulary)", "fit": "paired_training_discovery", "dependencies": ["common", "sensitivity_tokens", "frozen_vocabulary"], "projection": "independent identity pending full-Training evidence"},
+    {"id": "F4-A1", "family": "F4", "role": "alternative", "schema_factory": "f4_session_matrices.table_specs(selected_states)", "fit": "three_fold_grouped_training_selection_and_refit", "dependencies": ["common", "emissions", "frozen_transformation", "frozen_model"]},
+    {"id": "F4-A2", "family": "F4", "role": "recommended", "schema_factory": "f4_session_matrices.table_specs(selected_states)", "fit": "three_fold_grouped_training_selection_and_refit", "dependencies": ["common", "emissions", "frozen_transformation", "frozen_model"]},
+    {"id": "F4-B2", "family": "F4", "role": "alternative", "schema_factory": "f4_session_matrices.table_specs(selected_states)", "fit": "three_fold_grouped_training_selection_and_refit", "dependencies": ["common", "emissions", "frozen_transformation", "frozen_model"]}
+  ],
+  "eventual_archival": ["F3-A3", "F3-B1", "F3-B3", "F3-B1-S", "F3-B3-S"],
+  "inconclusive_eventual_diagnostic_archival": ["F4-B1"],
+  "historical_proposal": "docs/feature_representation_disposition_proposal.json"
+}

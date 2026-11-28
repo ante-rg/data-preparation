@@ -1,0 +1,79 @@
+{
+  "combined": {
+    "counts": {
+      "adjacent_pairs": 97695,
+      "comparator_sessions": 107695,
+      "continuity_only_splits_at_or_below_60m": 16135,
+      "guaranteed_same_funding_boundary": 14632,
+      "possible_same_funding_boundary": 15958
+    },
+    "gap_distribution": {
+      "max": 3589.0,
+      "mean": 126.1943600867679,
+      "median": 17.0,
+      "min": 0.0,
+      "n": 16135,
+      "p25": 4.0,
+      "p75": 83.0,
+      "p90": 206.6,
+      "p95": 559.6,
+      "p99": 2233.62,
+      "sum": 2036146.0,
+      "unit": "seconds"
+    }
+  },
+  "description": "Secondary aggregate from the unchanged 60-minute EDA session table. No raw events reopened.",
+  "method": "Consecutive 60-minute comparator sessions of one account with endpoint gap at most 3600 seconds require a continuity break. Guaranteed same-funding endpoints require both sessions to have the same single funding source. Possible same-funding endpoints require an overlapping funding category.",
+  "packages": {
+    "p1": {
+      "counts": {
+        "adjacent_pairs": 54083,
+        "comparator_sessions": 58615,
+        "continuity_only_splits_at_or_below_60m": 10135,
+        "guaranteed_same_funding_boundary": 9242,
+        "possible_same_funding_boundary": 10037
+      },
+      "gap_distribution": {
+        "max": 3584.0,
+        "mean": 110.7652688702516,
+        "median": 9.0,
+        "min": 0.0,
+        "n": 10135,
+        "p25": 4.0,
+        "p75": 69.0,
+        "p90": 180.0,
+        "p95": 471.3,
+        "p99": 2109.5,
+        "sum": 1122606.0,
+        "unit": "seconds"
+      },
+      "sha256": "547477b778f41754b476e55c197ef5f4fa4ef8ab0267186d6fcd634912c35dcc",
+      "table": "reports/v4/p1/eda/tables/sessions.csv"
+    },
+    "p2": {
+      "counts": {
+        "adjacent_pairs": 43612,
+        "comparator_sessions": 49080,
+        "continuity_only_splits_at_or_below_60m": 6000,
+        "guaranteed_same_funding_boundary": 5390,
+        "possible_same_funding_boundary": 5921
+      },
+      "gap_distribution": {
+        "max": 3589.0,
+        "mean": 152.25666666666666,
+        "median": 45.0,
+        "min": 0.0,
+        "n": 6000,
+        "p25": 5.0,
+        "p75": 104.0,
+        "p90": 251.1,
+        "p95": 719.0,
+        "p99": 2440.04,
+        "sum": 913540.0,
+        "unit": "seconds"
+      },
+      "sha256": "f55e5ee2a02cc4032b310a458b467a1e0d63eb5f081eabbcb273cdc64d34f2e1",
+      "table": "reports/v4/p2/eda/tables/sessions.csv"
+    }
+  }
+}

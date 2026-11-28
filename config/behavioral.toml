@@ -1,0 +1,24 @@
+# Agreed research definitions for descriptive behavioral EDA.
+# Consumed by the behavioral EDA command; predictive feature extraction is deferred.
+status = "descriptive_eda_implemented"
+loss_definition = "complete_round_win_amount_less_than_bet_amount"
+loss_run_reset_on_non_loss = true
+loss_run_reset_on_deposit = true
+loss_run_reset_on_session_boundary = true
+loss_run_reset_on_funding_change = true
+ambiguous_events_break_continuity = true
+# No primary gap: evaluate session-dependent results at every EDA session threshold.
+large_win_gross_stake_multiple = 10
+large_win_threshold_provisional = true
+zero_stake_rounds = "report_separately"
+# Agreed response horizon for descriptive behavioral EDA.
+response_horizon_rounds = 10
+response_stop_on_funding_change = true
+response_stop_on_session_boundary = true
+response_stop_on_ambiguous_event = true
+report_truncated_follow_up = true
+
+# Link the next deposit regardless of elapsed time, until a witnessed reset.
+loss_to_deposit_mode = "next_deposit"
+# Bound event-level examples; all summaries remain complete.
+max_examples = 100

@@ -89,6 +89,65 @@ def test_balance_diagnostics_do_not_infer_initial_wallet(tmp_path):
     assert codes(r)["balance_transition_mismatch"]["count"] == 1
 
 
+def test_malformed_balance_preserves_rounds_and_excludes_adjacent_wallet_transitions(tmp_path):
+    from gambling_research.eda.config import EDAConfig
+    from gambling_research.eda.coverage import prepare
+
+    write_history(tmp_path, [
+        event(balance_after="12.10"),
+        event(event_id="e2", event_order="2", balance_after="corrupted"),
+        event(event_id="e3", event_order="3", balance_after="7.90"),
+        event(event_id="e4", event_order="4", balance_after="5.80"),
+    ])
+    dataset = load_dataset(tmp_path)
+    report = validate_dataset(dataset)
+    history = report["players"][0]
+    finding = codes(history)["invalid_balance_after"]
+    assert finding["severity"] == "diagnostic"
+    assert finding["examples"] == [
+        {"csv_record": 3, "event_id": "e2", "event_order": "2", "balance_after": "corrupted"}
+    ]
+    assert history["balance_comparable_transitions"] == 1
+    assert "balance_transition_mismatch" not in codes(history)
+    views, _, _ = prepare(dataset, report, EDAConfig(), ValidationConfig())
+    assert views[0].rounds.event_id.tolist() == ["e1", "e2", "e3", "e4"]
+    assert views[0].events.balance_after.iloc[1] is None
+
+
+def test_malformed_unused_money_and_bonus_amount_are_nonblocking(tmp_path):
+    from gambling_research.eda.coverage import blocking_errors
+
+    report = check(tmp_path, [
+        event(amount="unused"),
+        event(event_id="e2", event_order="2", event_type="UpdateBonusBalance",
+              bet_amount="unused", win_amount="", amount="unknown"),
+    ])
+    found = codes(report)
+    assert found["invalid_unused_amount"]["count"] == 1
+    assert found["invalid_unused_bet_amount"]["count"] == 1
+    assert found["missing_or_invalid_UpdateBonusBalance_amount"]["count"] == 1
+    assert blocking_errors(report) == []
+
+
+@pytest.mark.parametrize("field", ["player_id", "event_id", "game_id"])
+def test_required_identifiers_cannot_be_whitespace(tmp_path, field):
+    report = check(tmp_path, [event(**{field: " \t "})])
+    assert report["complete_rounds"] == 0
+    finding = codes(report)[f"missing_{field}"]
+    assert finding["severity"] == "error"
+    assert finding["examples"][0][field] == " \t "
+
+
+def test_nonblank_identifiers_are_matched_as_original_strings(tmp_path):
+    report = check(tmp_path, [
+        event(player_id=" 001", event_id="e1", game_id="g "),
+        event(player_id=" 001", event_id=" e1", event_order="2", game_id="g"),
+    ])
+    assert report["player_ids"] == [" 001"]
+    assert report["complete_rounds"] == 2
+    assert "duplicate_event_id" not in codes(report)
+
+
 def test_unknown_event_breaks_balance_comparison(tmp_path):
     r = check(tmp_path, [event(), event(event_id="2", event_order="2", event_type="BalanceCorrection", balance_after="500")])
     assert r["balance_comparable_transitions"] == 0

@@ -1,0 +1,10 @@
+# Use each account's entire supplied history. No cutoff or trailing window.
+history_mode = "full_history"
+# These lengths apply only when explicitly selecting explicit_cutoff mode.
+window_days = [7, 14, 30]
+session_gap_minutes = [15, 30, 60]
+funding_sources = ["REAL", "BONUS", "MIXED"]
+
+# Opt in with --time-series, or enable here for an F2 research run.
+time_series_enabled = false
+catch22_min_length = 24

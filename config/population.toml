@@ -1,0 +1,13 @@
+[resources]
+account_workers = 1
+native_threads = 1
+worker_rss_bytes = 2147483648
+aggregate_rss_bytes = 3221225472
+host_reservation_bytes = 4294967296
+min_staging_free_bytes = 21474836480
+spill_bytes = 8589934592
+wall_seconds = 28800
+f3_wall_seconds = 600
+f4_cpu_seconds = 7200
+f4_emissions = 200000
+shard_accounts = 16

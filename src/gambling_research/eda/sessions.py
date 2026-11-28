@@ -1,16 +1,44 @@
+from datetime import datetime
+from math import inf
 import statistics
 from .config import EDAConfig
 from .coverage import PlayerView
 from .financial import round_summary
 
 
+def _elapsed_nanoseconds(start, end) -> int:
+    # Subtract the datetime components first and add the fractional remainders
+    # explicitly. This keeps comparisons exact without a float or ns-scale delta.
+    elapsed = datetime.__sub__(end, start)
+    whole_microseconds = (elapsed.days * 86400 + elapsed.seconds) * 1_000_000 + elapsed.microseconds
+    return whole_microseconds * 1000 + getattr(end, "nanosecond", 0) - getattr(start, "nanosecond", 0)
+
+
+def round_session_ids(rounds, gap_minutes: float) -> list[int]:
+    """Assign source-ordered complete rounds using the shared EDA session rule."""
+    times = rounds.timestamp.tolist()
+    segments = rounds["_segment"].tolist()
+    gap_seconds = gap_minutes * 60
+    gap_ns = None
+    if gap_seconds != inf:
+        numerator, denominator = gap_seconds.as_integer_ratio()
+        gap_ns = numerator * 1_000_000_000 // denominator
+    identifiers = []
+    current = 0
+    for i,t in enumerate(times):
+        if (i == 0 or segments[i] != segments[i - 1]
+                or (gap_ns is not None and _elapsed_nanoseconds(times[i - 1], t) > gap_ns)):
+            current += 1
+        identifiers.append(current)
+    return identifiers
+
+
 def session_tables(view: PlayerView, config: EDAConfig) -> tuple[list[dict], list[dict], list[dict]]:
     details, by_funding, sensitivity = [], [], []
-    rows = view.rounds.to_dict("records")
     for gap in config.session_gap_minutes:
         groups = []
-        for i, row in enumerate(rows):
-            if i == 0 or row["_segment"] != rows[i-1]["_segment"] or (row["timestamp"]-rows[i-1]["timestamp"]).total_seconds() > gap*60:
+        for i,identifier in enumerate(round_session_ids(view.rounds,gap)):
+            if identifier>len(groups):
                 groups.append([])
             groups[-1].append(i)
         durations = []

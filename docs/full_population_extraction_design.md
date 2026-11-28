@@ -1,0 +1,1 @@
+../artifacts/docs/full_population_extraction_design.md

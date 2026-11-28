@@ -1,0 +1,66 @@
+# Proposed session data contract and player split
+
+This is a logical delivery proposal for the session architecture. The row estimates use the full recorded preflight and conservative continuity rules. Production eligibility, physical schemas, split assignments and fit policies still require approval. [Preflight findings](session_architecture_preflight.md) · [Aggregate statistics](../reports/session_preflight/statistics.json)
+
+## Common tables and keys
+
+| Logical table | Grain and proposed keys | Proposed fields and controls |
+| --- | --- | --- |
+| `common/players` | One row per admitted research player key. PK `player_id`. | Package, operator namespace, present currency metadata, currency basis and coverage status. Use an access-controlled mapping from provider account IDs to pseudonymous research keys. The snapshot has no duplicate provider IDs. Confirm that distinct IDs cannot represent the same person before claiming person-level independence. Keep provider IDs and file paths in restricted provenance only. |
+| `common/sessions` | One row per observed activity session. PK `(player_id, session_id)`. | Session-definition version, start/last activity UTC, ordered endpoint refs, elapsed duration, qualifying event and round counts, financial-only flag, continuity boundary reasons, observed inactivity-witness UTC and order, and separate nullable availability/coverage status. Use a versioned stable key based on player and session-start event identity. Keep the local chronological ordinal as metadata. Feature rows reference the same session definition. |
+| `common/session_links` | One row per adjacent session candidate for the same player. PK `(player_id, transition_id)`. | Mandatory `from_session_id` and `to_session_id` FKs, direction, end-to-start recorded gap, recorded continuity/link status and reason, availability status and the destination closure witness. Use a versioned pair key. Expose structurally valid links to feature generation and preserve unavailable candidates for aggregate coverage. No skipping over an intervening session to construct a feature row. |
+| `common/outcomes` | One row per observed administrative activation, separately governed. PK `(player_id, activation_id)`. | Recorded timestamp and source order, source event identity in restricted provenance, ascertainment and outcome-availability status, repeat activation ordering and any validated later expiry or release evidence. Represent unavailable provider facts as null. Keep any future adjudication versioned. |
+| `common/splits` | One row per research player. PK `player_id`. | Split assignment, split version, eligibility/exclusion reason in restricted metadata and assignment provenance. Link sessions and transitions by player. The manifest should be hashed against the admitted roster, early exposure inventory and namespace policy. It carries no predictors. |
+
+Use UTC timestamps with nanosecond precision where the source supports it and a separate source-order key for ties. Keep event occurrence, earliest verified availability and extraction/watermark times as distinct fields. A gap strictly greater than one hour separates the observed activity sessions. For online use, the available event-time watermark must pass the inactivity threshold or the system must record a reliable termination; the last activity timestamp alone cannot establish completion. One extract can provide observed boundary witnesses with coverage still unverified.
+
+Any duration, count or relational metadata intended as a model input needs an explicit feature definition and independent temporal eligibility. Keep common metadata, split and outcome tables physically and logically separate from feature payloads. A future controlled outcome join should distinguish prior closed sessions, sessions with pre-activation activity but unconfirmed ends, straddling sessions and post-activation activity. Maintain this classification outside predictor arrays.
+
+## Family-specific tables
+
+| Table | Proposed columns | Alignment and missingness |
+| --- | --- | --- |
+| `F0`–`F4/states` | `player_id`, `session_id`, versioned family feature columns | Use a common admitted state index and one intrinsic payload per family. Preserve all eligible index rows with explicit nulls for unavailable definitions. Keep input counts and reasons in family coverage metadata. |
+| `F0`–`F4/transitions` | `player_id`, `transition_id`, versioned family change columns | Use the eligible common link keys. The endpoint FKs and elapsed gap live in the common link table. Preserve nulls for unavailable endpoint values or incomparable currencies, funding, models, run coverage and denominators. |
+| Family `state_markers` and `transition_markers` | Respective state or transition key and independent nullable indicator columns | Start with proposed F1 and F3 tables. A catalog entry declares minimum evidence and version for every marker. Keep supporting counts and thresholds in coverage/provenance. Additional F2/F4 marker delivery requires approval of definitions and minimum coverage. |
+| Optional internal F2 run and block records | `player_id`, `session_id`, `block_id`, `signal_run_id`, funding, signal, observed sample count, source range, 22 nullable statistics and status flags | Allows exact later within-session run median and weighted medians. Fingerprint code, source range, funding, clock, thresholds and backend. Keep the raw source mapping private. |
+| Feature, marker and outcome dictionaries plus provenance | Table/column role, units, allowed values, aggregation, eligibility, availability, null rules, version and dependencies | Include split manifest, model and vocabulary digests, data snapshot, code/runtime versions, tested resource limits, coverage summaries and artifact hashes. Publish a coherent generation. |
+
+Default to wide, typed family matrices. Preserve a separate, versioned schema for internal blocks/runs and family coverage. Monetary quantities should use exact native currency decimals or integer minor units with a declared scale. Floating-point scores and ratios need an explicit missing-value representation and finite-value checks. Nullable three-valued markers use 1, 0 and null. Keep zero denominators, absent observations and unknown coverage distinguishable in diagnostics. [Feature and marker definitions](session_preflight_feature_readiness.md)
+
+## Recorded links and candidate transition fields
+
+| Family or common field | Candidate field | Minimum comparability and availability |
+| --- | --- | --- |
+| Common | Destination start minus origin last activity | Same player, immediately adjacent eligible sessions, no observed continuity barrier, and verified observation coverage before any prospective use. The sampled gap is a recorded elapsed interval. A very long interval merits a coverage rule. |
+| F0 | Change in stake mean or median, duration and round density | Same currency and funding comparison, fixed duration and exposure definition. Relative changes require a positive comparable origin value. A duration difference requires both final durations. A round-rate change requires positive observed denominators. |
+| F1 | Change in trigger/response summaries, marker appearance or disappearance | Same trigger and follow-up horizon, comparable funding, eligible opportunities at both endpoints and closure evidence. Within-session financial responses remain separate from any explicitly approved intersession relation. |
+| F2 | Change in run-aggregated time-series characteristics | Same signal, funding, clock, native backend, finite characteristic, aggregation and sufficient run coverage at both endpoints. Some characteristics have ratios or signed/ranked scales. Specify the difference operator per definition. |
+| F3 | Change in normalized motif frequency, motif appearance or disappearance | Same frozen vocabulary, matching mode, opportunity unit and adequate evaluability. 0→1 and 1→0 need a known absence at one endpoint. Incidence, raw count and conditional frequency measure different changes. |
+| F4 | Change in occupancy or other decoded-session summaries | Same frozen model, aligned state identity, supported currency and sufficient modeled exposure at both endpoints. Compare funding composition explicitly. Dwell and outgoing state fractions need their own denominators. |
+
+Set a transition's earliest verified availability at the maximum of reliable link evidence and the required endpoint features' times. An endpoint-only marker may first become confirmed earlier under an approved monotonic evidence rule. Session-level smoothed HMM state summaries and coverage-dependent negatives require their destination evidence. Do not fill nulls with future observations.
+
+## Split proposal
+
+Group all sessions, outcomes and transitions by player across the unified p1/p2 roster. Use one locked manifest. The owner can approve a 70/15/15 **internal development split** as a starting point, subject to identity and exposure review. Proportional integer targets below illustrate package and record-status stratification. Recorded status is used only for balance diagnostics and assignment. It denotes the source activation evidence and does not define a negative outcome for the remainder.
+
+| Source stratum | Players | Known targeted exposure excluded from candidate test | Illustrative train | Illustrative validation | Illustrative test |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| p1, activation recorded | 648 | 56 | 454 | 97 | 97 |
+| p1, no activation recorded | 3,884 | 230 | 2,719 | 583 | 582 |
+| p2, activation recorded | 346 | 40 | 242 | 52 | 52 |
+| p2, no activation recorded | 5,122 | 254 | 3,585 | 768 | 769 |
+| Total | 10,000 | 580 | 7,000 | 1,500 | 1,500 |
+
+The count of 580 is a traceable minimum from nine rosters, including the shared F3/F4 panel, both F2 coverage/smoke work and topology audit, an F0/F1 targeted audit, cutoff smoke, and individual EDA timelines. Broad EDA, the earlier full-population descriptive feature bundle and this aggregate preflight all used the full current extract. Additional prior account-level inspection needs an inventory before defining internal holdout eligibility. With a literal requirement to exclude everyone previously used in exploratory analysis, this extract has no untouched test population. A new untouched, independently ascertained extract is needed for a genuinely independent test. An alternative requires explicit approval of what aggregate prior exposure is compatible with a locked internal holdout.
+
+If an internal split is approved, reserve candidate test accounts among eligible unexposed players within each stratum, then assign training and validation from remaining eligible players, including any allowed previously used accounts. Pin the canonical roster, pseudonymous keys, roster-exposure inventory, precise rounding/tie rules and deterministic stratified hash ordering, then write and verify an explicit manifest before fitting. Apply fit-only currency/scaling, F3 vocabulary discovery, F4 fitting and marker threshold learning on training accounts. An event-time holdout or external validation requires a separate design tied to ascertainment, availability and coverage. No assignment manifest has been produced.
+
+## Physical format and indicative size
+
+Prefer Parquet for typed, nullable family tables and run caches, with a small UTF-8 CSV option for aggregate review and interchange. Declare CSV missing-value and UTC conventions if used. Add Parquet tooling when the format and interoperability target are approved. Keep JSON dictionaries, manifests and provenance small and human-readable. Partition by split or stable player shards only when it improves access, with each player wholly contained in a partition. Limit each row group's size and join through validated common keys.
+
+The recorded census gives **10,000 players, 108,917 sessions, 98,917 adjacent candidates, 81,197 recorded eligible links and 3,210 activation rows**. The internal manifest would have 10,000 rows. An engineering planning case retains the 63, 120, 330 and 21 existing F0/F1/F2/F4 widths and allows 100–125 columns for one F3 representation, for 634–659 numeric columns across five independent state tables. Transition width is unsettled. A one-change-column-per-state-feature planning case gives about 121–125 million cells total. Double-width absolute and relative variants would increase the transition volume.
+
+At 8 bytes per numeric value plus one validity bit per cell, the one-change-column case is about **0.98–1.02 GB** of uncompressed value and validity buffers, before keys, metadata or caches. CSV at an illustrative 2–12 bytes per cell including separators would use roughly **0.24–1.50 GB** for numeric payloads. Null rates, repetition, actual numeric formatting and compression will determine disk size. There is no measured Parquet compression ratio yet. At the current 24-sample catch22 floor, keeping up to 22 binary64 results for 407,950 length-qualified nonconstant runs adds up to **72 MB** of value buffers before run metadata and validity bytes. Streaming a player or row group keeps RAM below aggregate table size. [Population measurements and workload](session_architecture_preflight.md#computational-cost-and-verification)

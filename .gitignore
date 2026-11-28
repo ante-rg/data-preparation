@@ -1,11 +1,28 @@
+# Local environments and tool state.
 .venv/
 .venv312/
+/.venv-population/
+/.agents/
+/.aws/
+/.codex/
 __pycache__/
 .pytest_cache/
 *.egg-info/
-data/processed/*
-data/raw/
-data/processed/
+
+# Restricted data and the published features delivered separately.
+/data/
+
+# Regenerable behavioral EDA tables and bounded event examples.
 reports/**/eda/tables/
-!data/processed/.gitkeep
-!data/raw/.gitkeep
+reports/**/behavioral/*.csv
+
+# Restricted historical exports and their local provenance aliases.
+/artifacts/private/
+/reports/compact
+/reports/eda
+/reports/features
+/reports/full
+/reports/validation.json
+/reports/validation.md
+/reports/v4
+/reports/session_foundation/

@@ -1,0 +1,1461 @@
+{
+  "version": "final-feature-representation-review-v1",
+  "status": "PROPOSED_FOR_OWNER_REVIEW",
+  "evidence_phase_b_manifest_sha256": "deaf67abe76aa798f6c24abdfa956a1e33561e16ac85f253cdf38e18a2da13b4",
+  "cost_basis": "Actual active pilot generation file lengths in bytes from authenticated publication folders; retained releases require separate estimates.",
+  "representations": [
+    {
+      "variant": "F0/session-aggregates-v1",
+      "family": "F0",
+      "disposition": "RECOMMENDED",
+      "methodology": "Intrinsic aggregates and signed/relative adjacent changes",
+      "advantages": "Coverage-comparable complete baseline",
+      "limitations": "Sparse MIXED pairs; positive denominators required; rounded EUR export",
+      "pilot": {
+        "state_predictors": 66,
+        "transition_predictors": 117,
+        "numerical_parquet_bytes": 966150,
+        "coverage_parquet_bytes": 345732,
+        "generation_bytes": 1642746,
+        "phase_b_primary_markers": 28,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 28
+      },
+      "incremental_computation": "One deterministic extraction; 9.64 s pilot including preparation and publication",
+      "full_training_action": "Extract the existing full schema on shared indices",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot"
+      ],
+      "evidence": "f0_session_implementation_report.md",
+      "marker_implications": "Recalibrate six funded P90 rules; preserve fixed duration, transition and personal rules.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F1/session-behavior-v1",
+      "family": "F1",
+      "disposition": "ALTERNATIVE",
+      "methodology": "Loss, 10-round response and observed financial relations",
+      "advantages": "Exact original control",
+      "limitations": "Sparse complete MIXED responses; nested outcomes overlap",
+      "pilot": {
+        "state_predictors": 156,
+        "transition_predictors": 213,
+        "numerical_parquet_bytes": 866691,
+        "coverage_parquet_bytes": 416731,
+        "generation_bytes": 2078197,
+        "phase_b_primary_markers": 40,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 39
+      },
+      "incremental_computation": "12.01 s reported pilot extraction and publication",
+      "full_training_action": "Extract shared columns once if an authenticated exact control projection passes. Otherwise publish two physical variants.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "source-before-destination ordering",
+        "10-round / 10x trigger configuration",
+        "game-aware version where applicable"
+      ],
+      "evidence": "f1_game_aware_implementation_report.md",
+      "marker_implications": "Preserve censor-aware loss and finance rules, supplement with separate historical and approved shared-game markers in game-aware F1.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F1/session-behavior-game-aware-v1",
+      "family": "F1",
+      "disposition": "RECOMMENDED",
+      "methodology": "Original F1 plus game, trigger, composition and shared-game comparisons",
+      "advantages": "Adds comparable measurements with distinct inference scope",
+      "limitations": "24.8% of added state and 18.3% of added transition cells available; sparse MIXED",
+      "pilot": {
+        "state_predictors": 177,
+        "transition_predictors": 240,
+        "numerical_parquet_bytes": 985581,
+        "coverage_parquet_bytes": 3268891,
+        "generation_bytes": 12645456,
+        "phase_b_primary_markers": 44,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 50
+      },
+      "incremental_computation": "Game-aware additions and separate destination-history ledger; extract once as a proposed superset",
+      "full_training_action": "Verify the complete superset, origin-weighted links and isolated past-only history.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "source-before-destination ordering",
+        "10-round / 10x trigger configuration",
+        "game-aware version where applicable"
+      ],
+      "evidence": "f1_game_aware_implementation_report.md",
+      "marker_implications": "Preserve censor-aware loss and finance rules, supplement with separate historical and approved shared-game markers in game-aware F1.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F2-A1",
+      "family": "F2",
+      "disposition": "ALTERNATIVE",
+      "methodology": "Common gaming blocks with equal-run median",
+      "advantages": "Equal influence of eligible runs",
+      "limitations": "Short/constant runs; MIXED all-null on pilot; pooling across games",
+      "pilot": {
+        "state_predictors": 330,
+        "transition_predictors": 330,
+        "numerical_parquet_bytes": 2485838,
+        "coverage_parquet_bytes": 878190,
+        "generation_bytes": 5060002,
+        "phase_b_primary_markers": 8,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 8
+      },
+      "incremental_computation": "Shared 18.77 s pilot cache build; all six derivations and read-back took 12.65 s as a group; no additional backend work for a weighting variant",
+      "full_training_action": "Build one bound run cache; derive this weighting with unchanged signal and feature definitions",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "pycatch22 1.0.2 native backend and numerical safeguards",
+        "source/predecessor/run-key fingerprints",
+        "bound cache and run weights"
+      ],
+      "evidence": "f2_session_implementation_report.md",
+      "marker_implications": "Recalibrate eight represented normalized characteristics per variant; leave unsupported MIXED and directional pNN40 deferred.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F2-A2",
+      "family": "F2",
+      "disposition": "RECOMMENDED",
+      "methodology": "Common gaming blocks with sample-count-weighted median",
+      "advantages": "Greater influence of long observed runs",
+      "limitations": "Short/constant runs; MIXED all-null on pilot; pooling across games",
+      "pilot": {
+        "state_predictors": 330,
+        "transition_predictors": 330,
+        "numerical_parquet_bytes": 2472294,
+        "coverage_parquet_bytes": 878190,
+        "generation_bytes": 5062889,
+        "phase_b_primary_markers": 8,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 8
+      },
+      "incremental_computation": "Shared 18.77 s pilot cache build; all six derivations and read-back took 12.65 s as a group; no additional backend work for a weighting variant",
+      "full_training_action": "Build one bound run cache; derive this weighting with unchanged signal and feature definitions",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "pycatch22 1.0.2 native backend and numerical safeguards",
+        "source/predecessor/run-key fingerprints",
+        "bound cache and run weights"
+      ],
+      "evidence": "f2_session_implementation_report.md",
+      "marker_implications": "Recalibrate eight represented normalized characteristics per variant; leave unsupported MIXED and directional pNN40 deferred.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F2-A3",
+      "family": "F2",
+      "disposition": "ALTERNATIVE",
+      "methodology": "Common gaming blocks with square-root sample-count-weighted median",
+      "advantages": "Intermediate influence of run length",
+      "limitations": "Short/constant runs; MIXED all-null on pilot; pooling across games",
+      "pilot": {
+        "state_predictors": 330,
+        "transition_predictors": 330,
+        "numerical_parquet_bytes": 2471742,
+        "coverage_parquet_bytes": 878190,
+        "generation_bytes": 5067279,
+        "phase_b_primary_markers": 8,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 8
+      },
+      "incremental_computation": "Shared 18.77 s pilot cache build; all six derivations and read-back took 12.65 s as a group; no additional backend work for a weighting variant",
+      "full_training_action": "Build one bound run cache; derive this weighting with unchanged signal and feature definitions",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "pycatch22 1.0.2 native backend and numerical safeguards",
+        "source/predecessor/run-key fingerprints",
+        "bound cache and run weights"
+      ],
+      "evidence": "f2_session_implementation_report.md",
+      "marker_implications": "Recalibrate eight represented normalized characteristics per variant; leave unsupported MIXED and directional pNN40 deferred.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F2-B1",
+      "family": "F2",
+      "disposition": "ALTERNATIVE",
+      "methodology": "Same-game monetary runs; common pace clock with equal-run median",
+      "advantages": "Equal influence of eligible runs",
+      "limitations": "Short/constant runs and game reset loss; MIXED all-null on pilot",
+      "pilot": {
+        "state_predictors": 330,
+        "transition_predictors": 330,
+        "numerical_parquet_bytes": 2338503,
+        "coverage_parquet_bytes": 934597,
+        "generation_bytes": 4978868,
+        "phase_b_primary_markers": 8,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 8
+      },
+      "incremental_computation": "Shared 18.77 s pilot cache build; all six derivations and read-back took 12.65 s as a group; no additional backend work for a weighting variant",
+      "full_training_action": "Build one bound run cache; derive this weighting with unchanged signal and feature definitions",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "pycatch22 1.0.2 native backend and numerical safeguards",
+        "source/predecessor/run-key fingerprints",
+        "bound cache and run weights"
+      ],
+      "evidence": "f2_session_implementation_report.md",
+      "marker_implications": "Recalibrate eight represented normalized characteristics per variant; leave unsupported MIXED and directional pNN40 deferred.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F2-B2",
+      "family": "F2",
+      "disposition": "ALTERNATIVE",
+      "methodology": "Same-game monetary runs; common pace clock with sample-count-weighted median",
+      "advantages": "Greater influence of long observed runs",
+      "limitations": "Short/constant runs and game reset loss; MIXED all-null on pilot",
+      "pilot": {
+        "state_predictors": 330,
+        "transition_predictors": 330,
+        "numerical_parquet_bytes": 2296634,
+        "coverage_parquet_bytes": 934597,
+        "generation_bytes": 4953365,
+        "phase_b_primary_markers": 8,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 8
+      },
+      "incremental_computation": "Shared 18.77 s pilot cache build; all six derivations and read-back took 12.65 s as a group; no additional backend work for a weighting variant",
+      "full_training_action": "Build one bound run cache; derive this weighting with unchanged signal and feature definitions",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "pycatch22 1.0.2 native backend and numerical safeguards",
+        "source/predecessor/run-key fingerprints",
+        "bound cache and run weights"
+      ],
+      "evidence": "f2_session_implementation_report.md",
+      "marker_implications": "Recalibrate eight represented normalized characteristics per variant; leave unsupported MIXED and directional pNN40 deferred.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F2-B3",
+      "family": "F2",
+      "disposition": "ALTERNATIVE",
+      "methodology": "Same-game monetary runs; common pace clock with square-root sample-count-weighted median",
+      "advantages": "Intermediate influence of run length",
+      "limitations": "Short/constant runs and game reset loss; MIXED all-null on pilot",
+      "pilot": {
+        "state_predictors": 330,
+        "transition_predictors": 330,
+        "numerical_parquet_bytes": 2289809,
+        "coverage_parquet_bytes": 934597,
+        "generation_bytes": 4951488,
+        "phase_b_primary_markers": 8,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 8
+      },
+      "incremental_computation": "Shared 18.77 s pilot cache build; all six derivations and read-back took 12.65 s as a group; no additional backend work for a weighting variant",
+      "full_training_action": "Build one bound run cache; derive this weighting with unchanged signal and feature definitions",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "pycatch22 1.0.2 native backend and numerical safeguards",
+        "source/predecessor/run-key fingerprints",
+        "bound cache and run weights"
+      ],
+      "evidence": "f2_session_implementation_report.md",
+      "marker_implications": "Recalibrate eight represented normalized characteristics per variant; leave unsupported MIXED and directional pNN40 deferred.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F3-A1",
+      "family": "F3",
+      "disposition": "ALTERNATIVE",
+      "methodology": "Base tokens, contiguous matching, global rank",
+      "advantages": "Direct support-ranked control for portfolio comparison",
+      "limitations": "Opportunity-specific missingness, selection-dependent dimension and correlated motif scores",
+      "pilot": {
+        "state_predictors": 300,
+        "transition_predictors": 400,
+        "numerical_parquet_bytes": 2146401,
+        "coverage_parquet_bytes": 1850917,
+        "generation_bytes": 5683623,
+        "phase_b_primary_markers": 6,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 6,
+        "f3_comparison": {
+          "qualified_candidates": 346,
+          "frozen_motifs_by_category": {
+            "mixed_event": 3,
+            "round_only": 97
+          },
+          "distinct_discovery_support_vectors": 69,
+          "vocabulary_stability_jaccard": {
+            "max": 0.9801980198019802,
+            "median": 0.9607843137254902,
+            "min": 0.9230769230769231
+          },
+          "partition_evidence": {
+            "all": {
+              "state_accounts_with_rows": 240,
+              "link_accounts_with_rows": 213,
+              "state_rows_with_any_scoreable_pattern": 1958,
+              "presence_positive": 57386,
+              "presence_null": 16725,
+              "available_presence_links": 154469,
+              "state_unresolved_starts": 0,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 435,
+                "frequency": 91,
+                "presence": 243
+              }
+            },
+            "application": {
+              "state_accounts_with_rows": 48,
+              "link_accounts_with_rows": 42,
+              "state_rows_with_any_scoreable_pattern": 336,
+              "presence_positive": 9406,
+              "presence_null": 2185,
+              "available_presence_links": 26098,
+              "state_unresolved_starts": 0,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 568,
+                "frequency": 105,
+                "presence": 219
+              }
+            },
+            "discovery": {
+              "state_accounts_with_rows": 192,
+              "link_accounts_with_rows": 171,
+              "state_rows_with_any_scoreable_pattern": 1622,
+              "presence_positive": 47980,
+              "presence_null": 14540,
+              "available_presence_links": 128371,
+              "state_unresolved_starts": 0,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 433,
+                "frequency": 99,
+                "presence": 245
+              }
+            }
+          }
+        }
+      },
+      "incremental_computation": "0.677 s pilot mining for the shared token/match job; scoring work depends on selected motifs",
+      "full_training_action": "Discover on locked Training with shared policy-specific candidate support, freeze ordered motifs and verify scoring on common indices.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "token and modifier policy",
+        "pattern matching and ordered Training vocabulary",
+        "selection/ranking/support and scorer fingerprints"
+      ],
+      "evidence": "f3_session_implementation_report.md",
+      "marker_implications": "Rebind matching motifs by semantic identity, source column, vocabulary and publication fingerprint. A missing motif is unavailable.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F3-A2",
+      "family": "F3",
+      "disposition": "RECOMMENDED",
+      "methodology": "Base tokens, contiguous matching, category portfolio",
+      "advantages": "Separates behavioral categories including mixed and finance-only motifs",
+      "limitations": "Opportunity-specific missingness, selection-dependent dimension and correlated motif scores",
+      "pilot": {
+        "state_predictors": 300,
+        "transition_predictors": 400,
+        "numerical_parquet_bytes": 2026655,
+        "coverage_parquet_bytes": 1849901,
+        "generation_bytes": 5556190,
+        "phase_b_primary_markers": 12,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 12,
+        "f3_comparison": {
+          "qualified_candidates": 346,
+          "frozen_motifs_by_category": {
+            "financial_only": 3,
+            "mixed_event": 30,
+            "round_only": 67
+          },
+          "distinct_discovery_support_vectors": 70,
+          "vocabulary_stability_jaccard": {
+            "max": 0.9801980198019802,
+            "median": 0.9512659432705122,
+            "min": 0.941747572815534
+          },
+          "partition_evidence": {
+            "all": {
+              "state_accounts_with_rows": 240,
+              "link_accounts_with_rows": 213,
+              "state_rows_with_any_scoreable_pattern": 1958,
+              "presence_positive": 53242,
+              "presence_null": 16253,
+              "available_presence_links": 155213,
+              "state_unresolved_starts": 0,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 470,
+                "frequency": 98,
+                "presence": 240
+              }
+            },
+            "application": {
+              "state_accounts_with_rows": 48,
+              "link_accounts_with_rows": 42,
+              "state_rows_with_any_scoreable_pattern": 336,
+              "presence_positive": 8956,
+              "presence_null": 2097,
+              "available_presence_links": 26242,
+              "state_unresolved_starts": 0,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 468,
+                "frequency": 104,
+                "presence": 220
+              }
+            },
+            "discovery": {
+              "state_accounts_with_rows": 192,
+              "link_accounts_with_rows": 171,
+              "state_rows_with_any_scoreable_pattern": 1622,
+              "presence_positive": 44286,
+              "presence_null": 14156,
+              "available_presence_links": 128971,
+              "state_unresolved_starts": 0,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 472,
+                "frequency": 109,
+                "presence": 241
+              }
+            }
+          }
+        }
+      },
+      "incremental_computation": "0.677 s pilot mining for the shared token/match job; scoring work depends on selected motifs",
+      "full_training_action": "Discover on locked Training with shared policy-specific candidate support, freeze ordered motifs and verify scoring on common indices.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "token and modifier policy",
+        "pattern matching and ordered Training vocabulary",
+        "selection/ranking/support and scorer fingerprints"
+      ],
+      "evidence": "f3_session_implementation_report.md",
+      "marker_implications": "Rebind matching motifs by semantic identity, source column, vocabulary and publication fingerprint. A missing motif is unavailable.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F3-A3",
+      "family": "F3",
+      "disposition": "ARCHIVE",
+      "methodology": "Base tokens, bounded-gap matching, global rank",
+      "advantages": "Direct support-ranked control for portfolio comparison",
+      "limitations": "Opportunity-specific missingness, selection-dependent dimension and correlated motif scores",
+      "pilot": {
+        "state_predictors": 300,
+        "transition_predictors": 400,
+        "numerical_parquet_bytes": 2508482,
+        "coverage_parquet_bytes": 1855226,
+        "generation_bytes": 6059660,
+        "phase_b_primary_markers": 6,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 6,
+        "f3_comparison": {
+          "qualified_candidates": 625,
+          "frozen_motifs_by_category": {
+            "round_only": 100
+          },
+          "distinct_discovery_support_vectors": 35,
+          "vocabulary_stability_jaccard": {
+            "max": 1.0,
+            "median": 0.9607843137254902,
+            "min": 0.8867924528301887
+          },
+          "partition_evidence": {
+            "all": {
+              "state_accounts_with_rows": 240,
+              "link_accounts_with_rows": 213,
+              "state_rows_with_any_scoreable_pattern": 1954,
+              "presence_positive": 70414,
+              "presence_null": 17021,
+              "available_presence_links": 154046,
+              "state_unresolved_starts": 0,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 893,
+                "frequency": 153,
+                "presence": 308
+              }
+            },
+            "application": {
+              "state_accounts_with_rows": 48,
+              "link_accounts_with_rows": 42,
+              "state_rows_with_any_scoreable_pattern": 336,
+              "presence_positive": 11577,
+              "presence_null": 2230,
+              "available_presence_links": 26026,
+              "state_unresolved_starts": 0,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1024,
+                "frequency": 176,
+                "presence": 291
+              }
+            },
+            "discovery": {
+              "state_accounts_with_rows": 192,
+              "link_accounts_with_rows": 171,
+              "state_rows_with_any_scoreable_pattern": 1618,
+              "presence_positive": 58837,
+              "presence_null": 14791,
+              "available_presence_links": 128020,
+              "state_unresolved_starts": 0,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 868,
+                "frequency": 163,
+                "presence": 316
+              }
+            }
+          }
+        }
+      },
+      "incremental_computation": "4.961 s pilot mining for the shared token/match job; scoring work depends on selected motifs",
+      "full_training_action": "Keep pilot and candidate evidence. Run full-Training discovery only if the owner restores this comparison.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "token and modifier policy",
+        "pattern matching and ordered Training vocabulary",
+        "selection/ranking/support and scorer fingerprints"
+      ],
+      "evidence": "f3_session_implementation_report.md",
+      "marker_implications": "Rebind matching motifs by semantic identity, source column, vocabulary and publication fingerprint. A missing motif is unavailable.",
+      "disposition_condition": "Eventual archive after owner approval and dependency preservation"
+    },
+    {
+      "variant": "F3-A4",
+      "family": "F3",
+      "disposition": "ALTERNATIVE",
+      "methodology": "Base tokens, bounded-gap matching, category portfolio",
+      "advantages": "Separates behavioral categories including mixed and finance-only motifs",
+      "limitations": "Opportunity-specific missingness, selection-dependent dimension and correlated motif scores",
+      "pilot": {
+        "state_predictors": 300,
+        "transition_predictors": 400,
+        "numerical_parquet_bytes": 2146465,
+        "coverage_parquet_bytes": 1854309,
+        "generation_bytes": 5687426,
+        "phase_b_primary_markers": 12,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 12,
+        "f3_comparison": {
+          "qualified_candidates": 625,
+          "frozen_motifs_by_category": {
+            "financial_only": 4,
+            "mixed_event": 30,
+            "round_only": 66
+          },
+          "distinct_discovery_support_vectors": 44,
+          "vocabulary_stability_jaccard": {
+            "max": 0.9801980198019802,
+            "median": 0.9324122479462286,
+            "min": 0.8867924528301887
+          },
+          "partition_evidence": {
+            "all": {
+              "state_accounts_with_rows": 240,
+              "link_accounts_with_rows": 213,
+              "state_rows_with_any_scoreable_pattern": 1954,
+              "presence_positive": 56292,
+              "presence_null": 16636,
+              "available_presence_links": 154676,
+              "state_unresolved_starts": 0,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 598,
+                "frequency": 154,
+                "presence": 213
+              }
+            },
+            "application": {
+              "state_accounts_with_rows": 48,
+              "link_accounts_with_rows": 42,
+              "state_rows_with_any_scoreable_pattern": 336,
+              "presence_positive": 9108,
+              "presence_null": 2153,
+              "available_presence_links": 26152,
+              "state_unresolved_starts": 0,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 704,
+                "frequency": 170,
+                "presence": 225
+              }
+            },
+            "discovery": {
+              "state_accounts_with_rows": 192,
+              "link_accounts_with_rows": 171,
+              "state_rows_with_any_scoreable_pattern": 1618,
+              "presence_positive": 47184,
+              "presence_null": 14483,
+              "available_presence_links": 128524,
+              "state_unresolved_starts": 0,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 596,
+                "frequency": 152,
+                "presence": 213
+              }
+            }
+          }
+        }
+      },
+      "incremental_computation": "4.961 s pilot mining for the shared token/match job; scoring work depends on selected motifs",
+      "full_training_action": "Discover on locked Training with shared policy-specific candidate support, freeze ordered motifs and verify scoring on common indices.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "token and modifier policy",
+        "pattern matching and ordered Training vocabulary",
+        "selection/ranking/support and scorer fingerprints"
+      ],
+      "evidence": "f3_session_implementation_report.md",
+      "marker_implications": "Rebind matching motifs by semantic identity, source column, vocabulary and publication fingerprint. A missing motif is unavailable.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F3-B1",
+      "family": "F3",
+      "disposition": "ARCHIVE",
+      "methodology": "Extended primary tokens, contiguous matching, global rank",
+      "advantages": "Direct support-ranked control for portfolio comparison",
+      "limitations": "Opportunity-specific missingness, selection-dependent dimension and correlated motif scores",
+      "pilot": {
+        "state_predictors": 300,
+        "transition_predictors": 400,
+        "numerical_parquet_bytes": 2858896,
+        "coverage_parquet_bytes": 2033457,
+        "generation_bytes": 6600524,
+        "phase_b_primary_markers": 12,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 12,
+        "f3_comparison": {
+          "qualified_candidates": 3675,
+          "frozen_motifs_by_category": {
+            "round_only": 100
+          },
+          "distinct_discovery_support_vectors": 19,
+          "vocabulary_stability_jaccard": {
+            "max": 0.9801980198019802,
+            "median": 0.8520106319128868,
+            "min": 0.7241379310344828
+          },
+          "partition_evidence": {
+            "all": {
+              "state_accounts_with_rows": 240,
+              "link_accounts_with_rows": 213,
+              "state_rows_with_any_scoreable_pattern": 1958,
+              "presence_positive": 99196,
+              "presence_null": 18579,
+              "available_presence_links": 151424,
+              "state_unresolved_starts": 209276,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1773,
+                "frequency": 484,
+                "presence": 1186
+              }
+            },
+            "application": {
+              "state_accounts_with_rows": 48,
+              "link_accounts_with_rows": 42,
+              "state_rows_with_any_scoreable_pattern": 336,
+              "presence_positive": 14802,
+              "presence_null": 2441,
+              "available_presence_links": 25695,
+              "state_unresolved_starts": 33704,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1726,
+                "frequency": 499,
+                "presence": 1226
+              }
+            },
+            "discovery": {
+              "state_accounts_with_rows": 192,
+              "link_accounts_with_rows": 171,
+              "state_rows_with_any_scoreable_pattern": 1622,
+              "presence_positive": 84394,
+              "presence_null": 16138,
+              "available_presence_links": 125729,
+              "state_unresolved_starts": 175572,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1795,
+                "frequency": 520,
+                "presence": 1183
+              }
+            }
+          }
+        }
+      },
+      "incremental_computation": "1.169 s pilot mining for the shared token/match job; scoring work depends on selected motifs",
+      "full_training_action": "Keep pilot and candidate evidence. Run full-Training discovery only if the owner restores this comparison.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "token and modifier policy",
+        "pattern matching and ordered Training vocabulary",
+        "selection/ranking/support and scorer fingerprints"
+      ],
+      "evidence": "f3_session_implementation_report.md",
+      "marker_implications": "Rebind matching motifs by semantic identity, source column, vocabulary and publication fingerprint. A missing motif is unavailable.",
+      "disposition_condition": "Eventual archive after owner approval and dependency preservation"
+    },
+    {
+      "variant": "F3-B2",
+      "family": "F3",
+      "disposition": "ALTERNATIVE",
+      "methodology": "Extended primary tokens, contiguous matching, category portfolio",
+      "advantages": "Separates behavioral categories including mixed and finance-only motifs",
+      "limitations": "Opportunity-specific missingness, selection-dependent dimension and correlated motif scores",
+      "pilot": {
+        "state_predictors": 300,
+        "transition_predictors": 400,
+        "numerical_parquet_bytes": 2494069,
+        "coverage_parquet_bytes": 1982195,
+        "generation_bytes": 6172855,
+        "phase_b_primary_markers": 9,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 9,
+        "f3_comparison": {
+          "qualified_candidates": 3675,
+          "frozen_motifs_by_category": {
+            "financial_only": 3,
+            "mixed_event": 30,
+            "round_only": 67
+          },
+          "distinct_discovery_support_vectors": 32,
+          "vocabulary_stability_jaccard": {
+            "max": 0.9607843137254902,
+            "median": 0.941747572815534,
+            "min": 0.8867924528301887
+          },
+          "partition_evidence": {
+            "all": {
+              "state_accounts_with_rows": 240,
+              "link_accounts_with_rows": 213,
+              "state_rows_with_any_scoreable_pattern": 1958,
+              "presence_positive": 80363,
+              "presence_null": 18867,
+              "available_presence_links": 151223,
+              "state_unresolved_starts": 188245,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1792,
+                "frequency": 493,
+                "presence": 1187
+              }
+            },
+            "application": {
+              "state_accounts_with_rows": 48,
+              "link_accounts_with_rows": 42,
+              "state_rows_with_any_scoreable_pattern": 336,
+              "presence_positive": 12349,
+              "presence_null": 2502,
+              "available_presence_links": 25655,
+              "state_unresolved_starts": 29920,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1653,
+                "frequency": 468,
+                "presence": 1245
+              }
+            },
+            "discovery": {
+              "state_accounts_with_rows": 192,
+              "link_accounts_with_rows": 171,
+              "state_rows_with_any_scoreable_pattern": 1622,
+              "presence_positive": 68014,
+              "presence_null": 16365,
+              "available_presence_links": 125568,
+              "state_unresolved_starts": 158325,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1788,
+                "frequency": 559,
+                "presence": 1184
+              }
+            }
+          }
+        }
+      },
+      "incremental_computation": "1.169 s pilot mining for the shared token/match job; scoring work depends on selected motifs",
+      "full_training_action": "Discover on locked Training with shared policy-specific candidate support, freeze ordered motifs and verify scoring on common indices.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "token and modifier policy",
+        "pattern matching and ordered Training vocabulary",
+        "selection/ranking/support and scorer fingerprints"
+      ],
+      "evidence": "f3_session_implementation_report.md",
+      "marker_implications": "Rebind matching motifs by semantic identity, source column, vocabulary and publication fingerprint. A missing motif is unavailable.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F3-B3",
+      "family": "F3",
+      "disposition": "ARCHIVE",
+      "methodology": "Extended primary tokens, bounded-gap matching, global rank",
+      "advantages": "Direct support-ranked control for portfolio comparison",
+      "limitations": "Opportunity-specific missingness, selection-dependent dimension and correlated motif scores",
+      "pilot": {
+        "state_predictors": 300,
+        "transition_predictors": 400,
+        "numerical_parquet_bytes": 3157065,
+        "coverage_parquet_bytes": 2137862,
+        "generation_bytes": 7008340,
+        "phase_b_primary_markers": 9,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 9,
+        "f3_comparison": {
+          "qualified_candidates": 7285,
+          "frozen_motifs_by_category": {
+            "round_only": 100
+          },
+          "distinct_discovery_support_vectors": 10,
+          "vocabulary_stability_jaccard": {
+            "max": 1.0,
+            "median": 0.9230769230769231,
+            "min": 0.8018018018018018
+          },
+          "partition_evidence": {
+            "all": {
+              "state_accounts_with_rows": 240,
+              "link_accounts_with_rows": 213,
+              "state_rows_with_any_scoreable_pattern": 1954,
+              "presence_positive": 106805,
+              "presence_null": 19100,
+              "available_presence_links": 150625,
+              "state_unresolved_starts": 576679,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 4256,
+                "frequency": 733,
+                "presence": 2679
+              }
+            },
+            "application": {
+              "state_accounts_with_rows": 48,
+              "link_accounts_with_rows": 42,
+              "state_rows_with_any_scoreable_pattern": 336,
+              "presence_positive": 16187,
+              "presence_null": 2543,
+              "available_presence_links": 25527,
+              "state_unresolved_starts": 97418,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 3680,
+                "frequency": 675,
+                "presence": 2795
+              }
+            },
+            "discovery": {
+              "state_accounts_with_rows": 192,
+              "link_accounts_with_rows": 171,
+              "state_rows_with_any_scoreable_pattern": 1618,
+              "presence_positive": 90618,
+              "presence_null": 16557,
+              "available_presence_links": 125098,
+              "state_unresolved_starts": 479261,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 4307,
+                "frequency": 748,
+                "presence": 2651
+              }
+            }
+          }
+        }
+      },
+      "incremental_computation": "9.772 s pilot mining for the shared token/match job; scoring work depends on selected motifs",
+      "full_training_action": "Keep pilot and candidate evidence. Run full-Training discovery only if the owner restores this comparison.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "token and modifier policy",
+        "pattern matching and ordered Training vocabulary",
+        "selection/ranking/support and scorer fingerprints"
+      ],
+      "evidence": "f3_session_implementation_report.md",
+      "marker_implications": "Rebind matching motifs by semantic identity, source column, vocabulary and publication fingerprint. A missing motif is unavailable.",
+      "disposition_condition": "Eventual archive after owner approval and dependency preservation"
+    },
+    {
+      "variant": "F3-B4",
+      "family": "F3",
+      "disposition": "ARCHIVE",
+      "methodology": "Extended primary tokens, bounded-gap matching, category portfolio",
+      "advantages": "Separates behavioral categories including mixed and finance-only motifs",
+      "limitations": "Opportunity-specific missingness, selection-dependent dimension and correlated motif scores",
+      "pilot": {
+        "state_predictors": 300,
+        "transition_predictors": 400,
+        "numerical_parquet_bytes": 2726421,
+        "coverage_parquet_bytes": 2032125,
+        "generation_bytes": 6458120,
+        "phase_b_primary_markers": 6,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 6,
+        "f3_comparison": {
+          "qualified_candidates": 7285,
+          "frozen_motifs_by_category": {
+            "financial_only": 4,
+            "mixed_event": 30,
+            "round_only": 66
+          },
+          "distinct_discovery_support_vectors": 22,
+          "vocabulary_stability_jaccard": {
+            "max": 0.9801980198019802,
+            "median": 0.9230769230769231,
+            "min": 0.8348623853211009
+          },
+          "partition_evidence": {
+            "all": {
+              "state_accounts_with_rows": 240,
+              "link_accounts_with_rows": 213,
+              "state_rows_with_any_scoreable_pattern": 1954,
+              "presence_positive": 85255,
+              "presence_null": 19388,
+              "available_presence_links": 150429,
+              "state_unresolved_starts": 425368,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1879,
+                "frequency": 637,
+                "presence": 1389
+              }
+            },
+            "application": {
+              "state_accounts_with_rows": 48,
+              "link_accounts_with_rows": 42,
+              "state_rows_with_any_scoreable_pattern": 336,
+              "presence_positive": 13327,
+              "presence_null": 2614,
+              "available_presence_links": 25466,
+              "state_unresolved_starts": 70440,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1733,
+                "frequency": 571,
+                "presence": 1436
+              }
+            },
+            "discovery": {
+              "state_accounts_with_rows": 192,
+              "link_accounts_with_rows": 171,
+              "state_rows_with_any_scoreable_pattern": 1618,
+              "presence_positive": 71928,
+              "presence_null": 16774,
+              "available_presence_links": 124963,
+              "state_unresolved_starts": 354928,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1904,
+                "frequency": 667,
+                "presence": 1378
+              }
+            }
+          }
+        }
+      },
+      "incremental_computation": "9.772 s pilot mining for the shared token/match job; scoring work depends on selected motifs",
+      "full_training_action": "Keep pilot and candidate evidence. Run full-Training discovery only if the owner restores this comparison.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "token and modifier policy",
+        "pattern matching and ordered Training vocabulary",
+        "selection/ranking/support and scorer fingerprints"
+      ],
+      "evidence": "f3_session_implementation_report.md",
+      "marker_implications": "Rebind matching motifs by semantic identity, source column, vocabulary and publication fingerprint. A missing motif is unavailable.",
+      "disposition_condition": "Eventual archive after owner approval and dependency preservation"
+    },
+    {
+      "variant": "F3-B1-S",
+      "family": "F3",
+      "disposition": "ARCHIVE",
+      "methodology": "Extended sensitivity tokens, contiguous matching, global rank",
+      "advantages": "Direct support-ranked control for portfolio comparison",
+      "limitations": "Pilot byte equality may fail after Training discovery",
+      "pilot": {
+        "state_predictors": 300,
+        "transition_predictors": 400,
+        "numerical_parquet_bytes": 2858896,
+        "coverage_parquet_bytes": 2033457,
+        "generation_bytes": 6600535,
+        "phase_b_primary_markers": 0,
+        "phase_b_additional_aliases": 12,
+        "amended_primary_markers": 0,
+        "f3_comparison": {
+          "qualified_candidates": 3679,
+          "frozen_motifs_by_category": {
+            "round_only": 100
+          },
+          "distinct_discovery_support_vectors": 19,
+          "vocabulary_stability_jaccard": {
+            "max": 0.9801980198019802,
+            "median": 0.8520106319128868,
+            "min": 0.7241379310344828
+          },
+          "partition_evidence": {
+            "all": {
+              "state_accounts_with_rows": 240,
+              "link_accounts_with_rows": 213,
+              "state_rows_with_any_scoreable_pattern": 1958,
+              "presence_positive": 99196,
+              "presence_null": 18579,
+              "available_presence_links": 151424,
+              "state_unresolved_starts": 209276,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1773,
+                "frequency": 484,
+                "presence": 1186
+              }
+            },
+            "application": {
+              "state_accounts_with_rows": 48,
+              "link_accounts_with_rows": 42,
+              "state_rows_with_any_scoreable_pattern": 336,
+              "presence_positive": 14802,
+              "presence_null": 2441,
+              "available_presence_links": 25695,
+              "state_unresolved_starts": 33704,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1726,
+                "frequency": 499,
+                "presence": 1226
+              }
+            },
+            "discovery": {
+              "state_accounts_with_rows": 192,
+              "link_accounts_with_rows": 171,
+              "state_rows_with_any_scoreable_pattern": 1622,
+              "presence_positive": 84394,
+              "presence_null": 16138,
+              "available_presence_links": 125729,
+              "state_unresolved_starts": 175572,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1795,
+                "frequency": 520,
+                "presence": 1183
+              }
+            }
+          }
+        }
+      },
+      "incremental_computation": "1.139 s pilot mining for the shared token/match job; scoring work depends on selected motifs",
+      "full_training_action": "Mine paired Training candidates only if the partner is commissioned or for an explicitly authorized equivalence probe. Compare selected-pattern token scoring semantics before reusing scores.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "token and modifier policy",
+        "pattern matching and ordered Training vocabulary",
+        "selection/ranking/support and scorer fingerprints"
+      ],
+      "evidence": "f3_session_implementation_report.md",
+      "marker_implications": "Rebind matching motifs by semantic identity, source column, vocabulary and publication fingerprint. A missing motif is unavailable.",
+      "disposition_condition": "Exact full-Training vocabulary and scoring equivalence required before sharing output with its partner"
+    },
+    {
+      "variant": "F3-B2-S",
+      "family": "F3",
+      "disposition": "ALTERNATIVE",
+      "methodology": "Extended sensitivity tokens, contiguous matching, category portfolio",
+      "advantages": "Separates behavioral categories including mixed and finance-only motifs",
+      "limitations": "Pilot byte equality may fail after Training discovery",
+      "pilot": {
+        "state_predictors": 300,
+        "transition_predictors": 400,
+        "numerical_parquet_bytes": 2494069,
+        "coverage_parquet_bytes": 1982195,
+        "generation_bytes": 6172866,
+        "phase_b_primary_markers": 0,
+        "phase_b_additional_aliases": 9,
+        "amended_primary_markers": 0,
+        "f3_comparison": {
+          "qualified_candidates": 3679,
+          "frozen_motifs_by_category": {
+            "financial_only": 3,
+            "mixed_event": 30,
+            "round_only": 67
+          },
+          "distinct_discovery_support_vectors": 32,
+          "vocabulary_stability_jaccard": {
+            "max": 0.9607843137254902,
+            "median": 0.941747572815534,
+            "min": 0.8867924528301887
+          },
+          "partition_evidence": {
+            "all": {
+              "state_accounts_with_rows": 240,
+              "link_accounts_with_rows": 213,
+              "state_rows_with_any_scoreable_pattern": 1958,
+              "presence_positive": 80363,
+              "presence_null": 18867,
+              "available_presence_links": 151223,
+              "state_unresolved_starts": 188245,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1792,
+                "frequency": 493,
+                "presence": 1187
+              }
+            },
+            "application": {
+              "state_accounts_with_rows": 48,
+              "link_accounts_with_rows": 42,
+              "state_rows_with_any_scoreable_pattern": 336,
+              "presence_positive": 12349,
+              "presence_null": 2502,
+              "available_presence_links": 25655,
+              "state_unresolved_starts": 29920,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1653,
+                "frequency": 468,
+                "presence": 1245
+              }
+            },
+            "discovery": {
+              "state_accounts_with_rows": 192,
+              "link_accounts_with_rows": 171,
+              "state_rows_with_any_scoreable_pattern": 1622,
+              "presence_positive": 68014,
+              "presence_null": 16365,
+              "available_presence_links": 125568,
+              "state_unresolved_starts": 158325,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1788,
+                "frequency": 559,
+                "presence": 1184
+              }
+            }
+          }
+        }
+      },
+      "incremental_computation": "1.139 s pilot mining for the shared token/match job; scoring work depends on selected motifs",
+      "full_training_action": "Mine paired Training candidates only if the partner is commissioned or for an explicitly authorized equivalence probe. Compare selected-pattern token scoring semantics before reusing scores.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "token and modifier policy",
+        "pattern matching and ordered Training vocabulary",
+        "selection/ranking/support and scorer fingerprints"
+      ],
+      "evidence": "f3_session_implementation_report.md",
+      "marker_implications": "Rebind matching motifs by semantic identity, source column, vocabulary and publication fingerprint. A missing motif is unavailable.",
+      "disposition_condition": "Exact full-Training vocabulary and scoring equivalence required before sharing output with its partner"
+    },
+    {
+      "variant": "F3-B3-S",
+      "family": "F3",
+      "disposition": "ARCHIVE",
+      "methodology": "Extended sensitivity tokens, bounded-gap matching, global rank",
+      "advantages": "Direct support-ranked control for portfolio comparison",
+      "limitations": "Pilot byte equality may fail after Training discovery",
+      "pilot": {
+        "state_predictors": 300,
+        "transition_predictors": 400,
+        "numerical_parquet_bytes": 3157065,
+        "coverage_parquet_bytes": 2137862,
+        "generation_bytes": 7008351,
+        "phase_b_primary_markers": 0,
+        "phase_b_additional_aliases": 9,
+        "amended_primary_markers": 0,
+        "f3_comparison": {
+          "qualified_candidates": 7316,
+          "frozen_motifs_by_category": {
+            "round_only": 100
+          },
+          "distinct_discovery_support_vectors": 10,
+          "vocabulary_stability_jaccard": {
+            "max": 1.0,
+            "median": 0.9230769230769231,
+            "min": 0.8018018018018018
+          },
+          "partition_evidence": {
+            "all": {
+              "state_accounts_with_rows": 240,
+              "link_accounts_with_rows": 213,
+              "state_rows_with_any_scoreable_pattern": 1954,
+              "presence_positive": 106805,
+              "presence_null": 19100,
+              "available_presence_links": 150625,
+              "state_unresolved_starts": 576679,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 4256,
+                "frequency": 733,
+                "presence": 2679
+              }
+            },
+            "application": {
+              "state_accounts_with_rows": 48,
+              "link_accounts_with_rows": 42,
+              "state_rows_with_any_scoreable_pattern": 336,
+              "presence_positive": 16187,
+              "presence_null": 2543,
+              "available_presence_links": 25527,
+              "state_unresolved_starts": 97418,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 3680,
+                "frequency": 675,
+                "presence": 2795
+              }
+            },
+            "discovery": {
+              "state_accounts_with_rows": 192,
+              "link_accounts_with_rows": 171,
+              "state_rows_with_any_scoreable_pattern": 1618,
+              "presence_positive": 90618,
+              "presence_null": 16557,
+              "available_presence_links": 125098,
+              "state_unresolved_starts": 479261,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 4307,
+                "frequency": 748,
+                "presence": 2651
+              }
+            }
+          }
+        }
+      },
+      "incremental_computation": "9.761 s pilot mining for the shared token/match job; scoring work depends on selected motifs",
+      "full_training_action": "Mine paired Training candidates only if the partner is commissioned or for an explicitly authorized equivalence probe. Compare selected-pattern token scoring semantics before reusing scores.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "token and modifier policy",
+        "pattern matching and ordered Training vocabulary",
+        "selection/ranking/support and scorer fingerprints"
+      ],
+      "evidence": "f3_session_implementation_report.md",
+      "marker_implications": "Rebind matching motifs by semantic identity, source column, vocabulary and publication fingerprint. A missing motif is unavailable.",
+      "disposition_condition": "Exact full-Training vocabulary and scoring equivalence required before sharing output with its partner"
+    },
+    {
+      "variant": "F3-B4-S",
+      "family": "F3",
+      "disposition": "ARCHIVE",
+      "methodology": "Extended sensitivity tokens, bounded-gap matching, category portfolio",
+      "advantages": "Separates behavioral categories including mixed and finance-only motifs",
+      "limitations": "Pilot byte equality may fail after Training discovery",
+      "pilot": {
+        "state_predictors": 300,
+        "transition_predictors": 400,
+        "numerical_parquet_bytes": 2726421,
+        "coverage_parquet_bytes": 2032125,
+        "generation_bytes": 6458131,
+        "phase_b_primary_markers": 0,
+        "phase_b_additional_aliases": 6,
+        "amended_primary_markers": 0,
+        "f3_comparison": {
+          "qualified_candidates": 7316,
+          "frozen_motifs_by_category": {
+            "financial_only": 4,
+            "mixed_event": 30,
+            "round_only": 66
+          },
+          "distinct_discovery_support_vectors": 22,
+          "vocabulary_stability_jaccard": {
+            "max": 0.9801980198019802,
+            "median": 0.9230769230769231,
+            "min": 0.8348623853211009
+          },
+          "partition_evidence": {
+            "all": {
+              "state_accounts_with_rows": 240,
+              "link_accounts_with_rows": 213,
+              "state_rows_with_any_scoreable_pattern": 1954,
+              "presence_positive": 85255,
+              "presence_null": 19388,
+              "available_presence_links": 150429,
+              "state_unresolved_starts": 425368,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1879,
+                "frequency": 637,
+                "presence": 1389
+              }
+            },
+            "application": {
+              "state_accounts_with_rows": 48,
+              "link_accounts_with_rows": 42,
+              "state_rows_with_any_scoreable_pattern": 336,
+              "presence_positive": 13327,
+              "presence_null": 2614,
+              "available_presence_links": 25466,
+              "state_unresolved_starts": 70440,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1733,
+                "frequency": 571,
+                "presence": 1436
+              }
+            },
+            "discovery": {
+              "state_accounts_with_rows": 192,
+              "link_accounts_with_rows": 171,
+              "state_rows_with_any_scoreable_pattern": 1618,
+              "presence_positive": 71928,
+              "presence_null": 16774,
+              "available_presence_links": 124963,
+              "state_unresolved_starts": 354928,
+              "state_pairs_absolute_pearson_at_least_0_90": {
+                "count": 1904,
+                "frequency": 667,
+                "presence": 1378
+              }
+            }
+          }
+        }
+      },
+      "incremental_computation": "9.761 s pilot mining for the shared token/match job; scoring work depends on selected motifs",
+      "full_training_action": "Mine paired Training candidates only if the partner is commissioned or for an explicitly authorized equivalence probe. Compare selected-pattern token scoring semantics before reusing scores.",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "token and modifier policy",
+        "pattern matching and ordered Training vocabulary",
+        "selection/ranking/support and scorer fingerprints"
+      ],
+      "evidence": "f3_session_implementation_report.md",
+      "marker_implications": "Rebind matching motifs by semantic identity, source column, vocabulary and publication fingerprint. A missing motif is unavailable.",
+      "disposition_condition": "Exact full-Training vocabulary and scoring equivalence required before sharing output with its partner"
+    },
+    {
+      "variant": "F4-A1",
+      "family": "F4",
+      "disposition": "ALTERNATIVE",
+      "methodology": "Common gaming blocks, native currency-specific scaling",
+      "advantages": "Within-currency comparison",
+      "limitations": "223 scoreable pilot accounts; seven unsupported currencies",
+      "pilot": {
+        "state_predictors": 22,
+        "transition_predictors": 22,
+        "numerical_parquet_bytes": 632399,
+        "coverage_parquet_bytes": 450058,
+        "generation_bytes": 1358737,
+        "phase_b_primary_markers": 6,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 9
+      },
+      "incremental_computation": "Independent fits per transformation and topology. Shared experiment measured 801.5 CPU s including matched work and publication; no isolated per-variant cost claim.",
+      "full_training_action": "Fit K=1–4 on Training grouped folds, select using stability and matched GMM gate, then freeze final model and transform",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "whole-sequence fit sample and grouped folds",
+        "fit-only reference and robust transformation",
+        "K-dependent frozen HMM/GMM and state order"
+      ],
+      "evidence": "f4_session_implementation_report.md",
+      "marker_implications": "Rebind occupancy, transitions and four-edge switching to the new model; exact complementary-state aliases only when K=2 and parity verified.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F4-A2",
+      "family": "F4",
+      "disposition": "RECOMMENDED",
+      "methodology": "Common gaming blocks, common nominal EUR scaling",
+      "advantages": "Broadest selected coverage; common scale",
+      "limitations": "Fixed nominal FX and pooled composition; transform-specific likelihood",
+      "pilot": {
+        "state_predictors": 22,
+        "transition_predictors": 22,
+        "numerical_parquet_bytes": 645797,
+        "coverage_parquet_bytes": 456626,
+        "generation_bytes": 1383932,
+        "phase_b_primary_markers": 6,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 9
+      },
+      "incremental_computation": "Independent fits per transformation and topology. Shared experiment measured 801.5 CPU s including matched work and publication; no isolated per-variant cost claim.",
+      "full_training_action": "Fit K=1–4 on Training grouped folds, select using stability and matched GMM gate, then freeze final model and transform",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "whole-sequence fit sample and grouped folds",
+        "fit-only reference and robust transformation",
+        "K-dependent frozen HMM/GMM and state order"
+      ],
+      "evidence": "f4_session_implementation_report.md",
+      "marker_implications": "Rebind occupancy, transitions and four-edge switching to the new model; exact complementary-state aliases only when K=2 and parity verified.",
+      "disposition_condition": null
+    },
+    {
+      "variant": "F4-B2",
+      "family": "F4",
+      "disposition": "ALTERNATIVE",
+      "methodology": "Same-game fragments, common nominal EUR scaling",
+      "advantages": "Controls game resets on the EUR scale",
+      "limitations": "Extra warm-up, lost modeled rounds and additional dwell censoring",
+      "pilot": {
+        "state_predictors": 22,
+        "transition_predictors": 22,
+        "numerical_parquet_bytes": 642575,
+        "coverage_parquet_bytes": 471559,
+        "generation_bytes": 1397982,
+        "phase_b_primary_markers": 6,
+        "phase_b_additional_aliases": 0,
+        "amended_primary_markers": 9
+      },
+      "incremental_computation": "Independent fits per transformation and topology. Shared experiment measured 801.5 CPU s including matched work and publication; no isolated per-variant cost claim.",
+      "full_training_action": "Fit K=1–4 on Training grouped folds, select using stability and matched GMM gate, then freeze final model and transform",
+      "frozen_dependencies": [
+        "provider-v4-admission",
+        "locked account split and research identity",
+        "common topology and ordered observation indices",
+        "accepted nominal EUR FX snapshot",
+        "whole-sequence fit sample and grouped folds",
+        "fit-only reference and robust transformation",
+        "K-dependent frozen HMM/GMM and state order"
+      ],
+      "evidence": "f4_session_implementation_report.md",
+      "marker_implications": "Rebind occupancy, transitions and four-edge switching to the new model; exact complementary-state aliases only when K=2 and parity verified.",
+      "disposition_condition": null
+    }
+  ],
+  "diagnostic_only": [
+    {
+      "variant": "F4-B1",
+      "proposed_disposition": "ARCHIVE",
+      "published_numerical_representation": false,
+      "reason": "The matched K=4 GMM reached 0.786 aligned agreement in fold 3 against 0.80; no scored numerical release. Retain structural and fit evidence. A new fit would require distinct owner authorization."
+    }
+  ],
+  "amended_phase_b_manifest_sha256": "03e058d1d3fe567cb0e22cd875ad30d5e7e23b45810f9877f11aad8cfafc03ff"
+}

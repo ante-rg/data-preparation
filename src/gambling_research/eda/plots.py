@@ -15,6 +15,13 @@ from .coverage import PlayerView
 COLORS = {"REAL": "#2563a6", "BONUS": "#d97706", "MIXED": "#7c3aed"}
 
 
+def date_axis(ax) -> None:
+    """Keep the year visible for histories spanning multiple calendar years."""
+    locator = mdates.AutoDateLocator(minticks=3, maxticks=8)
+    ax.xaxis.set_major_locator(locator)
+    ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(locator, tz=timezone.utc))
+
+
 def overview(views: list[PlayerView], sensitivity: list[dict], path: Path) -> None:
     if not views:
         fig, ax = plt.subplots(figsize=(9, 3))
@@ -35,7 +42,7 @@ def overview(views: list[PlayerView], sensitivity: list[dict], path: Path) -> No
             ax.set_yticks(range(len(views)), [v.player_id for v in views])
             ax.grid(alpha=.2)
         axes[0].set_title("First-to-last recorded event span\nCompleteness unverified")
-        axes[0].xaxis.set_major_formatter(mdates.DateFormatter("%b %d", tz=timezone.utc))
+        date_axis(axes[0])
         axes[0].set_xlabel("UTC date")
         axes[1].set_title("Session count sensitivity")
         axes[1].set_xlabel("Sessions of eligible rounds")
@@ -64,7 +71,7 @@ def player_timeline(view: PlayerView, daily: list[dict], path: Path) -> None:
     for ax in axes:
         for t in view.events.loc[view.events.event_type.eq("selfexclusevOn"), "timestamp"]:
             ax.axvline(t, color="#555555", linestyle=":", alpha=.6)
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %d", tz=timezone.utc))
+        date_axis(ax)
         ax.grid(alpha=.2)
     if len(flows.loc[flows.amount.map(lambda a: a != 0)]):
         axes[2].legend()

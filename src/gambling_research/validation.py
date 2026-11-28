@@ -6,7 +6,7 @@ import pandas as pd
 import numpy as np
 from .config import ValidationConfig
 from .loader import Dataset, PlayerFile
-from .normalization import normalize, MONEY_COLUMNS, complete_round_mask
+from .normalization import normalize, complete_round_mask, present_identifiers
 
 
 def validate_file(source: PlayerFile, config: ValidationConfig) -> dict:
@@ -14,12 +14,13 @@ def validate_file(source: PlayerFile, config: ValidationConfig) -> dict:
     report = dict(file=source.source_id, sha256=source.sha256, rows=len(raw),
                   columns=source.columns, findings=[], structural_issues=source.structural_issues)
     findings = report["findings"]
-    def add(code, severity, indices=None, detail=None, count=None):
+    def add(code, severity, indices=None, detail=None, count=None, field=None):
         ids = list(indices) if indices is not None else []
         item = dict(code=code, severity=severity, count=len(ids) if count is None else count,
                     examples=[{"csv_record": source.record_numbers[i] if source.record_numbers else int(i) + 2,
                                "event_id": str(raw.iloc[i].get("event_id", "")),
                                "event_order": str(raw.iloc[i].get("event_order", ""))}
+                              | ({field: str(raw.iloc[i][field])} if field else {})
                               for i in ids[:config.example_limit]])
         if detail:
             item["detail"] = detail
@@ -39,19 +40,40 @@ def validate_file(source: PlayerFile, config: ValidationConfig) -> dict:
     if missing:
         return report
     typed = normalize(raw)
-    def flag(code, mask, severity="error", detail=None):
+    def flag(code, mask, severity="error", detail=None, field=None):
         indices = raw.index[mask].tolist()
         if indices:
-            add(code, severity, indices, detail)
-    for c in ("player_id", "event_id", "event_order", "timestamp", "event_type"):
+            add(code, severity, indices, detail, field=field)
+    player_present = present_identifiers(raw.player_id)
+    event_present = present_identifiers(raw.event_id)
+    round_mask = raw.event_type.eq("ROUND")
+    for c, present in (("player_id", player_present), ("event_id", event_present),
+                       ("game_id", ~round_mask | present_identifiers(raw.game_id))):
+        flag(f"missing_{c}", ~present, field=c)
+    for c in ("event_order", "timestamp", "event_type"):
         flag(f"missing_{c}", raw[c].eq(""))
-    report["player_ids"] = sorted(set(raw.player_id) - {""})
+    report["player_ids"] = sorted(set(raw.loc[player_present, "player_id"]))
     if len(report["player_ids"]) != 1:
         add("player_cardinality", "error", count=len(report["player_ids"]), detail="Expected exactly one nonblank player per history")
-    flag("duplicate_event_id", raw.event_id.ne("") & raw.event_id.duplicated(keep=False))
+    flag("duplicate_event_id", event_present & raw.event_id.duplicated(keep=False))
     flag("duplicate_rows", raw.duplicated(keep=False))
-    for c in (*MONEY_COLUMNS, "timestamp", "event_order"):
+    for c in ("timestamp", "event_order"):
         flag(f"invalid_{c}", raw[c].ne("") & typed[c].isna())
+    flag("invalid_balance_after", raw.balance_after.ne("") & typed.balance_after.isna(), "diagnostic",
+         field="balance_after")
+    # Invalid values only block admission when the stated event uses that field
+    # for an implemented analysis. The specialized bonus finding below records
+    # uncomputable bonus totals without excluding otherwise valid activity.
+    analyzed_money = {
+        "bet_amount": round_mask,
+        "win_amount": round_mask | raw.event_type.eq("FreeRound"),
+        "amount": raw.event_type.isin(("DepositWithdraw", "WithdrawalReserved", "WithdrawalCancelled")),
+    }
+    for c, relevant in analyzed_money.items():
+        invalid = raw[c].ne("") & typed[c].isna()
+        flag(f"invalid_{c}", invalid & relevant, field=c)
+        unused = ~relevant & ~raw.event_type.eq("UpdateBonusBalance") if c == "amount" else ~relevant
+        flag(f"invalid_unused_{c}", invalid & unused, "warning", field=c)
     timestamps = typed.timestamp.tolist()
     orders = typed.event_order.tolist()
     flag("timestamp_reversal", [a is not None and b is not None and b < a for a,b in zip([None]+timestamps[:-1],timestamps)])
@@ -66,11 +88,10 @@ def validate_file(source: PlayerFile, config: ValidationConfig) -> dict:
     report["event_types"] = {str(k): int(v) for k,v in raw.event_type.value_counts().items()}
     report["funding_sources"] = {str(k): int(v) for k,v in raw.funding_source.value_counts().items()}
     flag("unknown_event_type", ~raw.event_type.isin(config.known_event_types), "warning", "Preserved; semantics require provider clarification")
-    round_mask = raw.event_type.eq("ROUND")
     complete = complete_round_mask(typed, config.funding_sources)
     report["complete_rounds"] = int(complete.sum())
     for c in ("bet_amount", "win_amount"):
-        flag(f"unexpected_{c}", ~raw.event_type.isin(("ROUND", "FreeRound", "GameAction:bet", "GameAction:win")) & raw[c].ne(""), "warning")
+        flag(f"unexpected_{c}", ~raw.event_type.isin(("ROUND", "FreeRound", "GameAction:bet", "GameAction:win", "GameAction:fbbet", "GameAction:fbwin", "BetRefund", "WithdrawalCorrection", "TournamentFee", "TournamentPrize", "FreeBetAwarded")) & raw[c].ne(""), "warning")
     flag("unexpected_round_amount", round_mask & raw.amount.ne(""), "warning", "ROUND uses bet_amount and win_amount; amount semantics are unconfirmed")
     flag("incomplete_or_invalid_round", round_mask & ~complete)
     flag("mixed_funding_unsplit", round_mask & raw.funding_source.eq("MIXED"), "warning", "Valid round; retain MIXED separately because REAL/BONUS allocations are unavailable")
@@ -82,6 +103,10 @@ def validate_file(source: PlayerFile, config: ValidationConfig) -> dict:
     flag("zero_deposit_withdraw", raw.event_type.eq("DepositWithdraw") & typed.amount.map(lambda v: v == 0), "warning")
     flag("negative_free_round_credit", raw.event_type.eq("FreeRound") & typed.win_amount.map(lambda v: v is not None and v < 0))
     flag("missing_balance", raw.balance_after.eq(""), "diagnostic")
+    for event, wrong_sign in [("WithdrawalReserved", lambda a: a is not None and a > 0), ("WithdrawalCancelled", lambda a: a is not None and a < 0)]:
+        if event in config.known_event_types:
+            flag(f"missing_or_invalid_{event}_amount", raw.event_type.eq(event) & typed.amount.isna())
+            flag(f"invalid_sign_{event}", raw.event_type.eq(event) & typed.amount.map(wrong_sign))
     valid_times = [t for t in timestamps if t is not None]
     report["time_range_utc"] = [min(valid_times).isoformat(), max(valid_times).isoformat()] if valid_times else []
     # Only adjacent, interpretable events with contiguous event_order are comparable.
@@ -137,6 +162,7 @@ def validate_dataset(dataset: Dataset, config: ValidationConfig = ValidationConf
     for row in dataset.currencies:
         mappings.setdefault(row.get("file"), []).append(row)
     currencies, global_events, global_players = Counter(), Counter(), Counter()
+    currency_bases = Counter()
     reports, event_types, findings, severities = [], Counter(), Counter(), Counter()
     baseline = None
     group_stats = {}
@@ -171,6 +197,11 @@ def validate_dataset(dataset: Dataset, config: ValidationConfig = ValidationConf
                 local_warnings.append("Currency unavailable; preserve UNKNOWN and do not pool monetary values")
         elif not currency or len(mapping) != 1 or (metadata.get("currency") and metadata["currency"] != currency) or mapping[0].get("player_id") not in report.get("player_ids", []):
             local_issues.append(f"Missing, ambiguous or inconsistent currency mapping: {name}")
+        report["currency_basis"] = mapping[0].get("currency_basis") if len(mapping)==1 else None
+        report["source_net_id"] = mapping[0].get("net_id") if len(mapping)==1 else None
+        if report["source_net_id"] and parent.split("/")[-1].isdigit() and parent.split("/")[-1] != report["source_net_id"]:
+            local_issues.append(f"Currency mapping net_id disagrees with history directory: {name}")
+        currency_bases[report["currency_basis"] or "UNSPECIFIED"] += 1
         report["currency"] = currency
         report["currency_status"] = "known" if currency else "unknown"
         report["metadata_issues"] = local_issues
@@ -180,7 +211,7 @@ def validate_dataset(dataset: Dataset, config: ValidationConfig = ValidationConf
         currencies[currency or "UNKNOWN"] += 1
         global_players.update(report.get("player_ids", []))
         if "event_id" in source.raw and list(source.raw.columns).count("event_id") == 1:
-            global_events.update(x for x in source.raw.event_id if x)
+            global_events.update(source.raw.event_id[present_identifiers(source.raw.event_id)])
         reports.append(report)
         event_types.update(report.get("event_types", {}))
         for finding in report["findings"]:
@@ -211,7 +242,7 @@ def validate_dataset(dataset: Dataset, config: ValidationConfig = ValidationConf
     local_issue_list = [x for r in reports for x in r["metadata_issues"]]
     overall = dict(finding_counts_by_severity=dict(severities), files=len(reports), events=sum(r["rows"] for r in reports),
                    event_types=dict(event_types), findings=dict(findings), accounts_by_currency=dict(currencies),
-                   groups=group_stats, metadata_error_files=sum(bool(r["metadata_issues"]) for r in reports),
+                   groups=group_stats, currency_basis_counts=dict(currency_bases), metadata_error_files=sum(bool(r["metadata_issues"]) for r in reports),
                    duplicate_event_ids_across_dataset={k:v for k,v in global_events.items() if v>1},
                    players_in_multiple_files={k:v for k,v in global_players.items() if v>1})
     cfg = asdict(config)
@@ -221,4 +252,4 @@ def validate_dataset(dataset: Dataset, config: ValidationConfig = ValidationConf
                 configuration=cfg, overall=overall, metadata_issues=metadata_issues + local_issue_list,
                 global_metadata_issues=metadata_issues, metadata_warnings=warnings,
                 source_manifest=dataset.manifest, source_manifests=manifests, manifest_total_checks=manifest_totals,
-                source_issues=dataset.source_issues, players=reports)
+                source_issues=dataset.source_issues, source_readmes=dataset.source_readmes, players=reports)

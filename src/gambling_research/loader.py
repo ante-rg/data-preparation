@@ -33,6 +33,7 @@ class Dataset:
     metadata_issues: list[str] = field(default_factory=list)
     manifests: dict[str, dict] = field(default_factory=dict)
     metadata_warnings: list[str] = field(default_factory=list)
+    source_readmes: dict[str, str] = field(default_factory=dict)
 
 
 def load_file(path: Path) -> PlayerFile:
@@ -107,8 +108,14 @@ def load_dataset(directory: Path) -> Dataset:
     """
     paths = discover_files(directory)
     metadata_issues, warnings, manifests, currencies, source_issues = [], [], {}, [], []
+    readmes = {}
     for path in paths:
-        if path.name == "manifest.json":
+        if path.name.lower() == "readme.md":
+            try:
+                readmes[path.relative_to(directory).as_posix()] = path.read_text(encoding="utf-8-sig")
+            except UnicodeError as exc:
+                warnings.append(f"Unable to read source documentation {path.relative_to(directory)}: {exc}")
+        elif path.name == "manifest.json":
             owner = path.parent.relative_to(directory).as_posix()
             try:
                 manifest = json.loads(path.read_text(encoding="utf-8"))
@@ -143,4 +150,4 @@ def load_dataset(directory: Path) -> Dataset:
     if not histories:
         metadata_issues.append("No player CSV files discovered")
     return Dataset(HistoryFiles(histories, directory), manifests.get(".", {}), currencies,
-                   source_issues, metadata_issues, manifests, warnings)
+                   source_issues, metadata_issues, manifests, warnings, readmes)

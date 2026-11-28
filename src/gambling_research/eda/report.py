@@ -15,6 +15,8 @@ from .coverage import prepare, iter_prepared, blocking_errors
 from .activity import activity_tables
 from .financial import financial_tables
 from .sessions import session_tables
+from .gaps import gap_summary, STATS
+from .windows import window_tables
 
 KEYS = ["file", "player_id", "currency"]
 ROUND_STATS = ["rounds", "total_wagered", "total_winnings", "net_gambling_result", "mean_stake", "min_stake", "max_stake", "std_stake_sample"]
@@ -23,9 +25,12 @@ TABLE_COLUMNS = {
     "exclusions": ["file", "scope", "count", "reason"],
     "daily_activity": KEYS + ["date_utc", "events", "rounds", "deposits", "withdrawals"],
     "hourly_activity": KEYS + ["hour_utc", "rounds"],
+    "gap_summary": KEYS + ["interval_type", "candidate_pairs", "included_pairs", "excluded_continuity_pairs", "zero_gap_pairs"] + STATS,
+    "window_coverage": KEYS + ["window_days", "window_start_exclusive_utc", "window_end_inclusive_utc", "anchor_policy", "history_first_event_utc", "history_span_reaches_window_start", "coverage_status", "observed_events", "eligible_rounds", "event_active_days", "round_active_days", "days_since_last_recorded_round", "anchor_event_types"],
+    "window_financials": KEYS + ["window_days", "window_start_exclusive_utc", "window_end_inclusive_utc", "funding_source"] + ROUND_STATS,
     "round_intervals": KEYS + ["previous_event_id", "event_id", "gap_seconds"],
     "round_financials": KEYS + ["funding_source"] + ROUND_STATS,
-    "transactions": KEYS + ["deposit_count", "deposit_amount", "withdrawal_count", "withdrawal_amount", "zero_transaction_count", "bonus_credit", "bonus_debit", "bonus_credit_observed", "bonus_debit_observed", "missing_bonus_amount_count", "free_round_bonus_credit", "funding_attribution"],
+    "transactions": KEYS + ["deposit_count", "deposit_amount", "withdrawal_count", "withdrawal_amount", "withdrawal_reserved_count", "withdrawal_reserved_amount", "withdrawal_cancelled_count", "withdrawal_cancelled_amount", "withdrawal_scope", "zero_transaction_count", "bonus_credit", "bonus_debit", "bonus_credit_observed", "bonus_debit_observed", "missing_bonus_amount_count", "free_round_bonus_credit", "funding_attribution"],
     "deposit_intervals": KEYS + ["previous_event_id", "event_id", "gap_seconds"],
     "sessions": KEYS + ["gap_minutes", "session_id", "start_utc", "end_utc", "duration_seconds", "rounds", "rounds_per_elapsed_minute", "funding_categories", "boundary_censoring"],
     "session_financials": KEYS + ["gap_minutes", "session_id", "funding_source"] + ROUND_STATS,
@@ -57,20 +62,37 @@ def snapshot(raw: Path) -> dict[str, str]:
     return {p.relative_to(raw).as_posix(): digest(p) for p in discover_files(raw)}
 
 
+DETAIL_TABLES = {"round_intervals", "deposit_intervals"}
+
+
+def table_columns(config: EDAConfig) -> dict:
+    return {name: columns for name,columns in TABLE_COLUMNS.items()
+            if config.export_event_intervals or name not in DETAIL_TABLES}
+
+
+def player_tables(view, config):
+    daily, hourly, intervals = activity_tables(view, config.export_event_intervals)
+    rounds, transactions, deposits = financial_tables(view, config.export_event_intervals)
+    sessions, session_financials, sensitivity = session_tables(view, config)
+    window_coverage, window_financials = window_tables(view, config)
+    result = dict(daily_activity=daily,hourly_activity=hourly,round_financials=rounds,
+        transactions=transactions,sessions=sessions,session_financials=session_financials,
+        session_sensitivity=sensitivity,gap_summary=gap_summary(view),
+        window_coverage=window_coverage,window_financials=window_financials)
+    if config.export_event_intervals:
+        result.update(round_intervals=intervals,deposit_intervals=deposits)
+    return result
+
+
 def build_tables(dataset: Dataset, validation: dict, config: EDAConfig, validation_config: ValidationConfig):
     views, coverage, exclusions = prepare(dataset, validation, config, validation_config)
-    tables = {name: [] for name in TABLE_COLUMNS}
+    tables = {name: [] for name in table_columns(config)}
     tables["coverage"] = coverage
     tables["exclusions"] = exclusions
     for view in views:
-        daily, hourly, intervals = activity_tables(view)
-        rounds, transactions, deposits = financial_tables(view)
-        sessions, session_financials, sensitivity = session_tables(view, config)
-        for name, rows in [("daily_activity",daily), ("hourly_activity",hourly), ("round_intervals",intervals),
-            ("round_financials",rounds), ("transactions",transactions), ("deposit_intervals",deposits),
-            ("sessions",sessions), ("session_financials",session_financials), ("session_sensitivity",sensitivity)]:
+        for name,rows in player_tables(view,config).items():
             tables[name].extend(rows)
-    return views, tables
+    return views,tables
 
 
 def select_plot_files(validation: dict, limit: int) -> list[str]:
@@ -102,10 +124,11 @@ def write_eda(dataset: Dataset, validation: dict, config: EDAConfig, validation_
     from types import SimpleNamespace
     from .plots import overview, player_timeline, cohort_overview
     import matplotlib
+    columns = table_columns(config)
     selected = select_plot_files(validation, config.max_player_plots)
     names = {name: f"player_{i:03d}.png" for i,name in enumerate(selected,1)}
     targets = ([out / "summary.md", out / "provenance.json"]
-               + [out / "tables" / f"{name}.csv" for name in TABLE_COLUMNS]
+               + [out / "tables" / f"{name}.csv" for name in columns]
                + [out / "figures" / name for name in ["overview.png", *names.values()]])
     for target in targets:
         safe_target(target, raw)
@@ -115,14 +138,14 @@ def write_eda(dataset: Dataset, validation: dict, config: EDAConfig, validation_
         target.parent.mkdir(parents=True, exist_ok=True)
     # Only compact summaries remain in memory. Large interval/session tables stream
     # to CSV one history at a time, as do raw and normalized events.
-    retained = {"coverage", "exclusions", "round_financials", "transactions", "session_sensitivity"}
-    tables = {name: [] for name in TABLE_COLUMNS}
+    retained = {"coverage", "exclusions", "round_financials", "transactions", "session_sensitivity", "gap_summary", "window_coverage", "window_financials"}
+    tables = {name: [] for name in columns}
     plotted = []
     with ExitStack() as stack:
         writers = {}
-        for name, columns in TABLE_COLUMNS.items():
+        for name, fields in columns.items():
             handle = stack.enter_context((out / "tables" / f"{name}.csv").open("w", newline="", encoding="utf-8"))
-            writer = csv.DictWriter(handle, fieldnames=columns)
+            writer = csv.DictWriter(handle, fieldnames=fields)
             writer.writeheader()
             writers[name] = writer
         def write(name, rows):
@@ -134,17 +157,11 @@ def write_eda(dataset: Dataset, validation: dict, config: EDAConfig, validation_
             write("exclusions", excluded)
             if view is not None:
                 write("coverage", [coverage])
-                daily, hourly, intervals = activity_tables(view)
-                for name, rows in [("daily_activity",daily),("hourly_activity",hourly),("round_intervals",intervals)]:
-                    write(name, rows)
-                rounds, transactions, deposits = financial_tables(view)
-                for name, rows in [("round_financials",rounds),("transactions",transactions),("deposit_intervals",deposits)]:
-                    write(name, rows)
-                sessions, session_financials, sensitivity = session_tables(view, config)
-                for name, rows in [("sessions",sessions),("session_financials",session_financials),("session_sensitivity",sensitivity)]:
+                data = player_tables(view, config)
+                for name,rows in data.items():
                     write(name, rows)
                 if view.file in names:
-                    player_timeline(view, daily, out / "figures" / names[view.file])
+                    player_timeline(view, data["daily_activity"], out / "figures" / names[view.file])
                     plotted.append(SimpleNamespace(file=view.file, player_id=view.player_id, currency=view.currency))
             if len(dataset.files)>50 and (index%100==0 or index==len(dataset.files)):
                 print(f"EDA: {index}/{len(dataset.files)} histories visited", flush=True)
@@ -160,7 +177,7 @@ def write_eda(dataset: Dataset, validation: dict, config: EDAConfig, validation_
     figure_names = ["overview.png"] + [names[p.file] for p in plotted]
     # A file blocked by a cross-history duplicate is not part of the plot artifacts.
     artifact_targets = [t for t in targets if t.parent.name != "figures" or t.name in figure_names]
-    provenance = dict(report_version=2, created_at_utc=datetime.now(timezone.utc).isoformat(),
+    provenance = dict(report_version=3, created_at_utc=datetime.now(timezone.utc).isoformat(),
         scope="Descriptive EDA only; no predictive features, models or clinical interpretation",
         raw_input_sha256=input_hashes, input_fingerprint=fingerprint,
         validation_policy="Fresh validation on the same source snapshot on every invocation; no cached reports consumed",
@@ -174,8 +191,14 @@ def write_eda(dataset: Dataset, validation: dict, config: EDAConfig, validation_
         unknown_currency_histories=sum(r["currency"]=="UNKNOWN" for r in tables["coverage"]),
         plot_selection="Directory-stratified, largest complete-round histories first within each directory; figures are descriptive examples, not a representative sample",
         plotted_histories=[p.file for p in plotted],
+        detail_exports_enabled=config.export_event_intervals,
+        inactive_detail_tables=sorted(DETAIL_TABLES) if not config.export_event_intervals else [],
+        existing_detail_policy="Old detail exports are left on disk but excluded from the current artifact list and report links",
+        window_anchor_policy="Last selected recorded event; retrospective (anchor-days, anchor], not a prospective prediction cutoff",
         validation_metadata_issues=validation["metadata_issues"],
         validation_findings=validation["overall"]["findings"],
+        source_readmes=validation.get("source_readmes", {}),
+        currency_basis_counts=validation["overall"].get("currency_basis_counts", {}),
         source_limitations={owner:{k:manifest.get(k) for k in ("training_ready", "source_admission", "full_history_proven", "wallet_reconciliation_verified")} for owner,manifest in validation.get("source_manifests",{}).items()},
         artifacts=[str(t.relative_to(out)) for t in artifact_targets])
     (out / "provenance.json").write_text(json.dumps(provenance, indent=2, default=serialize)+"\n", encoding="utf-8")
@@ -190,6 +213,9 @@ def summary(provenance, tables, views, figure_names, config) -> str:
         "![Coverage and session sensitivity](figures/overview.png)", "", "## Coverage", "",
         "| Player | Currency | Events in scope | Eligible rounds | Round-active UTC days | Calendar days spanned |",
         "|---|---|---:|---:|---:|---:|"]
+    if provenance.get("source_readmes"):
+        insertion = lines.index("## Coverage")
+        lines[insertion:insertion] = ["## Source documentation and accounting scope", "", "Provider README text and currency-basis counts are preserved in provenance.json and validation.json. Provider claims of full histories are not independent coverage verification. Funding labels may be provider-derived. CSV filenames ending in SE carry outcome information and are not used to infer labels or produce features.", "", "Financial ROUND summaries cover complete ROUND events only. Residual standalone GameAction bet/win and freebet rows are not regrouped or added to ROUND totals. DepositWithdraw summaries exclude reservation, cancellation, correction and reconciliation rows. Provider-documented withdrawal exceptions can make these observed withdrawal sums incomplete; reservation/cancellation totals are separate and no pairing is inferred.", "", "Available balances may alternate between wallets without wallet IDs, and provider-computed balance_reconciliation rows are not player actions. Balance residuals remain diagnostics, not financial behavior or data-repair instructions.", ""]
     highlights = [f"- {provenance.get('unknown_currency_histories',0)} analyzed histories have UNKNOWN currency; monetary summaries are per account only.",
                   f"- {provenance.get('incomplete_bonus_histories',0)} histories have missing bonus-adjustment amounts; full bonus-credit/debit totals are unavailable."]
     if provenance["eligible_rounds"]:
@@ -212,11 +238,11 @@ def summary(provenance, tables, views, figure_names, config) -> str:
         return f"{value:.2f}" if value is not None else "—"
     for r in tables["round_financials"][:config.report_row_limit]:
         lines.append(f"| {r['player_id']} | {r['currency']} | {r['funding_source']} | {r['rounds']} | {money(r['total_wagered'])} | {money(r['total_winnings'])} | {money(r['net_gambling_result'])} | {money(r['mean_stake'])} |")
-    lines += ["", "## Deposits and withdrawals", "", "Withdrawals are positive magnitudes in this table. Financial flows are not assigned to funding sources from blank fields. Bonus adjustments and free-round bonus credits are separate in transactions.csv. Missing bonus amounts leave full bonus-credit/debit totals blank; observed known-amount subtotals and missing counts are exported explicitly.", "",
+    lines += ["", "## Deposits and withdrawals", "", "Withdrawals are positive magnitudes in this table. Financial flows are not assigned to funding sources from blank fields. Counts and amounts refer only to observed DepositWithdraw rows; reservation/cancellation counts and amounts are separate, and known source exceptions can leave withdrawal accounting incomplete. Bonus adjustments and free-round bonus credits are separate in transactions.csv. Missing bonus amounts leave full bonus-credit/debit totals blank; observed known-amount subtotals and missing counts are exported explicitly.", "",
         "| Player | Currency | Deposits | Deposit amount | Withdrawals | Withdrawal amount |", "|---|---|---:|---:|---:|---:|"]
     for r in tables["transactions"][:config.report_row_limit]:
         lines.append(f"| {r['player_id']} | {r['currency']} | {r['deposit_count']} | {money(r['deposit_amount'])} | {r['withdrawal_count']} | {money(r['withdrawal_amount'])} |")
-    lines += ["", "## Session sensitivity", "", "A new session starts when the eligible-round gap is strictly greater than the configured threshold, or continuity is broken by an unknown/GameAction event or missing event_order span. Financial events do not extend a round session. Equal timestamps retain source order. Durations include pauses and are not continuous play time. Observation and continuity boundaries may truncate sessions.", "",
+    lines += ["", "## Session sensitivity", "", "A new session starts when the eligible-round gap is strictly greater than the configured threshold, or continuity is broken by an unknown/GameAction event or missing event_order span or a configured additional continuity break. Financial events do not extend a round session. Equal timestamps retain source order. Durations include pauses and are not continuous play time. Observation and continuity boundaries may truncate sessions.", "",
         "| Player | Gap (minutes) | Sessions | Median duration (minutes) | Singleton sessions |", "|---|---:|---:|---:|---:|"]
     for r in tables["session_sensitivity"][:config.report_row_limit]:
         duration = r["median_duration_seconds"]
@@ -227,13 +253,29 @@ def summary(provenance, tables, views, figure_names, config) -> str:
         lines.append(f"- {row['file']}: {row['reason']} — {row['count']} rows; scope: {row['scope']}.")
     if not tables["exclusions"]:
         lines.append("No event or history exclusions.")
+    lines += ["", "## Compact interval summaries", "", "One row per player and interval type; seconds throughout. Round gaps do not cross continuity barriers. Deposit gaps describe observed successive deposits even across unverified coverage. Quantiles use NumPy linear interpolation; empty distributions are blank, while observed simultaneous events have zero-second gaps.", "",
+        "| Player | Type | Included pairs | Median seconds | p95 seconds | Max seconds |", "|---|---|---:|---:|---:|---:|"]
+    def duration(value):
+        return f"{value:.2f}" if value is not None else "—"
+    for r in tables["gap_summary"][:config.report_row_limit]:
+        lines.append(f"| {r['player_id']} | {r['interval_type']} | {r['included_pairs']} | {duration(r['median_seconds'])} | {duration(r['p95_seconds'])} | {duration(r['max_seconds'])} |")
+    lines += ["", "## Retrospective observation windows", "", "Each player's anchor is the last recorded event after any explicit global observation bounds. Windows are (anchor − days, anchor], including every event tied at the anchor. A late self-exclusion or financial event can leave a window with no recorded rounds. These are retrospective descriptions; history endings may depend on later outcomes and must not be reused as prospective prediction cutoffs.", "",
+        "The history-span flag only checks whether the first recorded event predates the window start. It does not verify continuous observation, distinguish missing data from inactivity, or make the window complete. Coverage remains unverified for every window. Monetary window summaries remain separate by player/currency/funding.", "",
+        "| Player | Days | Recorded events | Eligible rounds | Round-active days | Span reaches start |", "|---|---:|---:|---:|---:|---|"]
+    for r in tables["window_coverage"][:config.report_row_limit]:
+        lines.append(f"| {r['player_id']} | {r['window_days']} | {r['observed_events']} | {r['eligible_rounds']} | {r['round_active_days']} | {r['history_span_reaches_window_start']} |")
+    lines += ["", "Window coverage review (counts, not proof of complete observation):", "", "| Days | Histories | Recorded span reaches start | No recorded rounds |", "|---|---:|---:|---:|"]
+    for days in config.descriptive_window_days:
+        rows = [r for r in tables["window_coverage"] if r["window_days"]==days]
+        lines.append(f"| {days} | {len(rows)} | {sum(r['history_span_reaches_window_start'] for r in rows)} | {sum(r['eligible_rounds']==0 for r in rows)} |")
     lines += ["", f"Validation findings: `{provenance['validation_findings']}`. See [validation report](../validation.md) for examples and known wallet limitations.", "",
         "## Individual timelines", "", f"Showing {len(views)} directory-stratified examples, selecting largest-round histories within each folder (limit {config.max_player_plots}). All eligible histories remain in the CSV tables. These plots are not a representative sample. Markdown table sections show at most {config.report_row_limit} rows; linked CSV tables are complete.", "", "Daily bars include only dates with recorded events. Blank dates have unverified coverage. UTC hours are not local clock time. Dotted vertical lines mark self-exclusion, which is not a clinical diagnosis.", ""]
     for view, name in zip(views,figure_names[1:]):
         lines += [f"### {view.file} — Player {view.player_id} ({view.currency})", "", f"![Player {view.player_id} timeline](figures/{name})", ""]
     lines += ["## Tables and definitions", "", "CSV tables retain exact decimal monetary values. Sample stake standard deviation uses n−1 and is blank for fewer than two rounds. Empty statistics and zero-duration session rates are blank, not zero. round_intervals.csv omits pairs crossing continuity barriers; deposit_intervals.csv records observed deposit gaps even across unverified spans. No empty calendar bins are filled. Hourly counts describe recorded eligible rounds by UTC clock hour, not exposure-adjusted rates.", "",
-        f"The primary session gap is {config.primary_session_gap_minutes:g} minutes; every configured gap is exported for comparison. Session IDs are local to player and gap; join using file, player_id, currency, gap_minutes and session_id. Financial session summaries retain funding categories.", ""]
+        f"{'No primary session gap is selected; all configured gaps remain sensitivity analyses.' if config.primary_session_gap_minutes is None else f'The primary session gap is {config.primary_session_gap_minutes:g} minutes.'} Session IDs are local to player and gap; join using file, player_id, currency, gap_minutes and session_id. Financial session summaries retain funding categories.", ""]
     lines += [f"- [{name}.csv](tables/{name}.csv)" for name in tables]
-    lines += ["", "## Next research decisions", "", "Review temporal coverage and session sensitivity before choosing a session default or sampling frequency. Confirm GameAction, BalanceCorrection and freebet semantics, and MIXED allocations with the provider. Then define configurable loss runs, significant wins and response horizons before behavioral-response EDA. Trailing 7/14/30-day features, sequential mining, automated time-series features, HMM fitting and predictive models remain deferred.", "",
+    lines += ["", f"Event-level interval exports enabled: {config.export_event_intervals}. Disabled detail files from earlier runs may still exist on disk; they are not current artifacts. Set export_event_intervals=true to regenerate them.", ""]
+    lines += ["", "## Next research decisions", "", "Review temporal coverage and session sensitivity before choosing a session default or sampling frequency. Confirm GameAction, BalanceCorrection and freebet semantics, and MIXED allocations with the provider. Then define configurable loss runs, significant wins and response horizons before behavioral-response EDA. The current 7/14/30-day tables are retrospective descriptions only. Predictive features, sequential mining, automated time-series features, HMM fitting and predictive models remain deferred.", "",
         "## Reproducibility", "", "[Provenance](provenance.json) records source and supporting-file hashes, both configurations, runtime versions, exclusions context and the generated artifact list. Validation is recomputed on the current input snapshot; old validation reports are not trusted. Reports with skipped histories are partial descriptive outputs, not a readiness approval.", ""]
     return "\n".join(lines)

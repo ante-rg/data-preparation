@@ -1,0 +1,3081 @@
+{
+  "control": "F1/session-behavior-v1",
+  "candidate": "F1/session-behavior-game-aware-v1",
+  "control_manifest_sha256": "0de6e8ec7743be1889b5b318d5b7399b9e4dce04348fcc506fab0bf9d506efaf",
+  "control_dictionary_sha256": "a7a2339b6a85347dac11ad6f4d900ebd033592a638fdb9bc9ac0d00660baa6dc",
+  "categories": {
+    "1": "Unaffected",
+    "2": "Potentially affected by game composition",
+    "3": "Directly affected by a game-switch stake comparison",
+    "4": "Derived from an affected state feature",
+    "5": "Requiring an additional game-aware descriptor",
+    "6": "Diagnostic only"
+  },
+  "classification_scope": "Affects interpretation of a stake comparison under game identity or mixture. Counts, loss runs, losses, payout multiples and timing retain their original definitions. Categories 5 and 6 describe supplemental descriptors and coverage, not control predictors. The supplemental review field marks where new descriptors provide the corresponding evidence.",
+  "counts": {
+    "states": {
+      "1": 135,
+      "2": 18,
+      "3": 3
+    },
+    "transitions": {
+      "1": 186,
+      "3": 6,
+      "4": 21
+    }
+  },
+  "tables": {
+    "states": [
+      {
+        "original": "REAL_losing_rounds",
+        "candidate": "REAL_losing_rounds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_runs",
+        "candidate": "REAL_loss_runs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_run_rounds",
+        "candidate": "REAL_loss_run_rounds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_max_observed_loss_run",
+        "candidate": "REAL_max_observed_loss_run",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_mean_observed_loss_run_length",
+        "candidate": "REAL_mean_observed_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_observed_run_losses_eur",
+        "candidate": "REAL_observed_run_losses_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_triggers",
+        "candidate": "REAL_loss_triggers",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_complete",
+        "candidate": "REAL_loss_complete",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_truncated",
+        "candidate": "REAL_loss_truncated",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_zero_followup",
+        "candidate": "REAL_loss_zero_followup",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_truncated_observed",
+        "candidate": "REAL_loss_truncated_observed",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_prepost_pairs",
+        "candidate": "REAL_loss_prepost_pairs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_intensity_pairs",
+        "candidate": "REAL_loss_intensity_pairs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_deposit_in_complete_response",
+        "candidate": "REAL_loss_deposit_in_complete_response",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_mean_stake_change_complete",
+        "candidate": "REAL_loss_mean_stake_change_complete",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition"
+        ]
+      },
+      {
+        "original": "REAL_loss_mean_stake_change_truncated",
+        "candidate": "REAL_loss_mean_stake_change_truncated",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition"
+        ]
+      },
+      {
+        "original": "REAL_loss_mean_prepost_stake_change",
+        "candidate": "REAL_loss_mean_prepost_stake_change",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition",
+          "Fixed-pre-weight matched-game comparison"
+        ]
+      },
+      {
+        "original": "REAL_loss_mean_prepost_intensity_change",
+        "candidate": "REAL_loss_mean_prepost_intensity_change",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_mean_seconds_to_deposit_complete",
+        "candidate": "REAL_loss_mean_seconds_to_deposit_complete",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_win_triggers",
+        "candidate": "REAL_win_triggers",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_win_complete",
+        "candidate": "REAL_win_complete",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_win_truncated",
+        "candidate": "REAL_win_truncated",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_win_zero_followup",
+        "candidate": "REAL_win_zero_followup",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_win_truncated_observed",
+        "candidate": "REAL_win_truncated_observed",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_win_prepost_pairs",
+        "candidate": "REAL_win_prepost_pairs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_win_intensity_pairs",
+        "candidate": "REAL_win_intensity_pairs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_win_deposit_in_complete_response",
+        "candidate": "REAL_win_deposit_in_complete_response",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_win_mean_stake_change_complete",
+        "candidate": "REAL_win_mean_stake_change_complete",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition"
+        ]
+      },
+      {
+        "original": "REAL_win_mean_stake_change_truncated",
+        "candidate": "REAL_win_mean_stake_change_truncated",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition"
+        ]
+      },
+      {
+        "original": "REAL_win_mean_prepost_stake_change",
+        "candidate": "REAL_win_mean_prepost_stake_change",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition",
+          "Fixed-pre-weight matched-game comparison"
+        ]
+      },
+      {
+        "original": "REAL_win_mean_prepost_intensity_change",
+        "candidate": "REAL_win_mean_prepost_intensity_change",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_win_mean_seconds_to_deposit_complete",
+        "candidate": "REAL_win_mean_seconds_to_deposit_complete",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_max_gross_payout_to_stake_multiple",
+        "candidate": "REAL_max_gross_payout_to_stake_multiple",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_losing_rounds",
+        "candidate": "BONUS_losing_rounds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_loss_runs",
+        "candidate": "BONUS_loss_runs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_loss_run_rounds",
+        "candidate": "BONUS_loss_run_rounds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_max_observed_loss_run",
+        "candidate": "BONUS_max_observed_loss_run",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_mean_observed_loss_run_length",
+        "candidate": "BONUS_mean_observed_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_observed_run_losses_eur",
+        "candidate": "BONUS_observed_run_losses_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_loss_triggers",
+        "candidate": "BONUS_loss_triggers",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_loss_complete",
+        "candidate": "BONUS_loss_complete",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_loss_truncated",
+        "candidate": "BONUS_loss_truncated",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_loss_zero_followup",
+        "candidate": "BONUS_loss_zero_followup",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_loss_truncated_observed",
+        "candidate": "BONUS_loss_truncated_observed",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_loss_prepost_pairs",
+        "candidate": "BONUS_loss_prepost_pairs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_loss_intensity_pairs",
+        "candidate": "BONUS_loss_intensity_pairs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_loss_deposit_in_complete_response",
+        "candidate": "BONUS_loss_deposit_in_complete_response",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_loss_mean_stake_change_complete",
+        "candidate": "BONUS_loss_mean_stake_change_complete",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition"
+        ]
+      },
+      {
+        "original": "BONUS_loss_mean_stake_change_truncated",
+        "candidate": "BONUS_loss_mean_stake_change_truncated",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition"
+        ]
+      },
+      {
+        "original": "BONUS_loss_mean_prepost_stake_change",
+        "candidate": "BONUS_loss_mean_prepost_stake_change",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition",
+          "Fixed-pre-weight matched-game comparison"
+        ]
+      },
+      {
+        "original": "BONUS_loss_mean_prepost_intensity_change",
+        "candidate": "BONUS_loss_mean_prepost_intensity_change",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_loss_mean_seconds_to_deposit_complete",
+        "candidate": "BONUS_loss_mean_seconds_to_deposit_complete",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_win_triggers",
+        "candidate": "BONUS_win_triggers",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_win_complete",
+        "candidate": "BONUS_win_complete",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_win_truncated",
+        "candidate": "BONUS_win_truncated",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_win_zero_followup",
+        "candidate": "BONUS_win_zero_followup",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_win_truncated_observed",
+        "candidate": "BONUS_win_truncated_observed",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_win_prepost_pairs",
+        "candidate": "BONUS_win_prepost_pairs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_win_intensity_pairs",
+        "candidate": "BONUS_win_intensity_pairs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_win_deposit_in_complete_response",
+        "candidate": "BONUS_win_deposit_in_complete_response",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_win_mean_stake_change_complete",
+        "candidate": "BONUS_win_mean_stake_change_complete",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition"
+        ]
+      },
+      {
+        "original": "BONUS_win_mean_stake_change_truncated",
+        "candidate": "BONUS_win_mean_stake_change_truncated",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition"
+        ]
+      },
+      {
+        "original": "BONUS_win_mean_prepost_stake_change",
+        "candidate": "BONUS_win_mean_prepost_stake_change",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition",
+          "Fixed-pre-weight matched-game comparison"
+        ]
+      },
+      {
+        "original": "BONUS_win_mean_prepost_intensity_change",
+        "candidate": "BONUS_win_mean_prepost_intensity_change",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_win_mean_seconds_to_deposit_complete",
+        "candidate": "BONUS_win_mean_seconds_to_deposit_complete",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_max_gross_payout_to_stake_multiple",
+        "candidate": "BONUS_max_gross_payout_to_stake_multiple",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_losing_rounds",
+        "candidate": "MIXED_losing_rounds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_loss_runs",
+        "candidate": "MIXED_loss_runs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_loss_run_rounds",
+        "candidate": "MIXED_loss_run_rounds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_max_observed_loss_run",
+        "candidate": "MIXED_max_observed_loss_run",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_mean_observed_loss_run_length",
+        "candidate": "MIXED_mean_observed_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_observed_run_losses_eur",
+        "candidate": "MIXED_observed_run_losses_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_loss_triggers",
+        "candidate": "MIXED_loss_triggers",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_loss_complete",
+        "candidate": "MIXED_loss_complete",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_loss_truncated",
+        "candidate": "MIXED_loss_truncated",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_loss_zero_followup",
+        "candidate": "MIXED_loss_zero_followup",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_loss_truncated_observed",
+        "candidate": "MIXED_loss_truncated_observed",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_loss_prepost_pairs",
+        "candidate": "MIXED_loss_prepost_pairs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_loss_intensity_pairs",
+        "candidate": "MIXED_loss_intensity_pairs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_loss_deposit_in_complete_response",
+        "candidate": "MIXED_loss_deposit_in_complete_response",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_loss_mean_stake_change_complete",
+        "candidate": "MIXED_loss_mean_stake_change_complete",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition"
+        ]
+      },
+      {
+        "original": "MIXED_loss_mean_stake_change_truncated",
+        "candidate": "MIXED_loss_mean_stake_change_truncated",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition"
+        ]
+      },
+      {
+        "original": "MIXED_loss_mean_prepost_stake_change",
+        "candidate": "MIXED_loss_mean_prepost_stake_change",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition",
+          "Fixed-pre-weight matched-game comparison"
+        ]
+      },
+      {
+        "original": "MIXED_loss_mean_prepost_intensity_change",
+        "candidate": "MIXED_loss_mean_prepost_intensity_change",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_loss_mean_seconds_to_deposit_complete",
+        "candidate": "MIXED_loss_mean_seconds_to_deposit_complete",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_win_triggers",
+        "candidate": "MIXED_win_triggers",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_win_complete",
+        "candidate": "MIXED_win_complete",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_win_truncated",
+        "candidate": "MIXED_win_truncated",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_win_zero_followup",
+        "candidate": "MIXED_win_zero_followup",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_win_truncated_observed",
+        "candidate": "MIXED_win_truncated_observed",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_win_prepost_pairs",
+        "candidate": "MIXED_win_prepost_pairs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_win_intensity_pairs",
+        "candidate": "MIXED_win_intensity_pairs",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_win_deposit_in_complete_response",
+        "candidate": "MIXED_win_deposit_in_complete_response",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_win_mean_stake_change_complete",
+        "candidate": "MIXED_win_mean_stake_change_complete",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition"
+        ]
+      },
+      {
+        "original": "MIXED_win_mean_stake_change_truncated",
+        "candidate": "MIXED_win_mean_stake_change_truncated",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition"
+        ]
+      },
+      {
+        "original": "MIXED_win_mean_prepost_stake_change",
+        "candidate": "MIXED_win_mean_prepost_stake_change",
+        "category": 2,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Strict uninterrupted same-game response and observed response composition",
+          "Fixed-pre-weight matched-game comparison"
+        ]
+      },
+      {
+        "original": "MIXED_win_mean_prepost_intensity_change",
+        "candidate": "MIXED_win_mean_prepost_intensity_change",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_win_mean_seconds_to_deposit_complete",
+        "candidate": "MIXED_win_mean_seconds_to_deposit_complete",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_max_gross_payout_to_stake_multiple",
+        "candidate": "MIXED_max_gross_payout_to_stake_multiple",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_loss_deposit_links",
+        "candidate": "REAL_loss_deposit_links",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "REAL_loss_deposit_links_beyond_gap",
+        "candidate": "REAL_loss_deposit_links_beyond_gap",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_mean_loss_to_deposit_seconds",
+        "candidate": "REAL_mean_loss_to_deposit_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_deposit_after_loss_compatible_followup_count",
+        "candidate": "REAL_deposit_after_loss_compatible_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_deposit_after_loss_same_block_followup_count",
+        "candidate": "REAL_deposit_after_loss_same_block_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_deposit_after_loss_mean_loss_run_length",
+        "candidate": "REAL_deposit_after_loss_mean_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_deposit_after_loss_mean_observed_loss_eur",
+        "candidate": "REAL_deposit_after_loss_mean_observed_loss_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_deposit_after_loss_mean_deposit_eur",
+        "candidate": "REAL_deposit_after_loss_mean_deposit_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_deposit_after_loss_mean_deposit_to_round_seconds",
+        "candidate": "REAL_deposit_after_loss_mean_deposit_to_round_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_bonus_credit_after_loss_count",
+        "candidate": "REAL_bonus_credit_after_loss_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "REAL_bonus_credit_after_loss_beyond_gap_count",
+        "candidate": "REAL_bonus_credit_after_loss_beyond_gap_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_mean_loss_to_bonus_credit_seconds",
+        "candidate": "REAL_mean_loss_to_bonus_credit_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_bonus_credit_after_loss_compatible_followup_count",
+        "candidate": "REAL_bonus_credit_after_loss_compatible_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_bonus_credit_after_loss_same_block_followup_count",
+        "candidate": "REAL_bonus_credit_after_loss_same_block_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_bonus_credit_after_loss_mean_loss_run_length",
+        "candidate": "REAL_bonus_credit_after_loss_mean_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_bonus_credit_after_loss_mean_observed_loss_eur",
+        "candidate": "REAL_bonus_credit_after_loss_mean_observed_loss_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_bonus_credit_after_loss_mean_credit_eur",
+        "candidate": "REAL_bonus_credit_after_loss_mean_credit_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "candidate": "REAL_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_mean_first_stake_change_after_deposit",
+        "candidate": "REAL_mean_first_stake_change_after_deposit",
+        "category": 3,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Game-conditioned financial endpoint comparison"
+        ]
+      },
+      {
+        "original": "BONUS_loss_deposit_links",
+        "candidate": "BONUS_loss_deposit_links",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "BONUS_loss_deposit_links_beyond_gap",
+        "candidate": "BONUS_loss_deposit_links_beyond_gap",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_mean_loss_to_deposit_seconds",
+        "candidate": "BONUS_mean_loss_to_deposit_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_deposit_after_loss_compatible_followup_count",
+        "candidate": "BONUS_deposit_after_loss_compatible_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_deposit_after_loss_same_block_followup_count",
+        "candidate": "BONUS_deposit_after_loss_same_block_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_deposit_after_loss_mean_loss_run_length",
+        "candidate": "BONUS_deposit_after_loss_mean_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_deposit_after_loss_mean_observed_loss_eur",
+        "candidate": "BONUS_deposit_after_loss_mean_observed_loss_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_deposit_after_loss_mean_deposit_eur",
+        "candidate": "BONUS_deposit_after_loss_mean_deposit_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_deposit_after_loss_mean_deposit_to_round_seconds",
+        "candidate": "BONUS_deposit_after_loss_mean_deposit_to_round_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_bonus_credit_after_loss_count",
+        "candidate": "BONUS_bonus_credit_after_loss_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "BONUS_bonus_credit_after_loss_beyond_gap_count",
+        "candidate": "BONUS_bonus_credit_after_loss_beyond_gap_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_mean_loss_to_bonus_credit_seconds",
+        "candidate": "BONUS_mean_loss_to_bonus_credit_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_bonus_credit_after_loss_compatible_followup_count",
+        "candidate": "BONUS_bonus_credit_after_loss_compatible_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_bonus_credit_after_loss_same_block_followup_count",
+        "candidate": "BONUS_bonus_credit_after_loss_same_block_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_bonus_credit_after_loss_mean_loss_run_length",
+        "candidate": "BONUS_bonus_credit_after_loss_mean_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_bonus_credit_after_loss_mean_observed_loss_eur",
+        "candidate": "BONUS_bonus_credit_after_loss_mean_observed_loss_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_bonus_credit_after_loss_mean_credit_eur",
+        "candidate": "BONUS_bonus_credit_after_loss_mean_credit_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "candidate": "BONUS_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_mean_first_stake_change_after_deposit",
+        "candidate": "BONUS_mean_first_stake_change_after_deposit",
+        "category": 3,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Game-conditioned financial endpoint comparison"
+        ]
+      },
+      {
+        "original": "MIXED_loss_deposit_links",
+        "candidate": "MIXED_loss_deposit_links",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "MIXED_loss_deposit_links_beyond_gap",
+        "candidate": "MIXED_loss_deposit_links_beyond_gap",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_mean_loss_to_deposit_seconds",
+        "candidate": "MIXED_mean_loss_to_deposit_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_deposit_after_loss_compatible_followup_count",
+        "candidate": "MIXED_deposit_after_loss_compatible_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_deposit_after_loss_same_block_followup_count",
+        "candidate": "MIXED_deposit_after_loss_same_block_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_deposit_after_loss_mean_loss_run_length",
+        "candidate": "MIXED_deposit_after_loss_mean_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_deposit_after_loss_mean_observed_loss_eur",
+        "candidate": "MIXED_deposit_after_loss_mean_observed_loss_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_deposit_after_loss_mean_deposit_eur",
+        "candidate": "MIXED_deposit_after_loss_mean_deposit_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_deposit_after_loss_mean_deposit_to_round_seconds",
+        "candidate": "MIXED_deposit_after_loss_mean_deposit_to_round_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_bonus_credit_after_loss_count",
+        "candidate": "MIXED_bonus_credit_after_loss_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "MIXED_bonus_credit_after_loss_beyond_gap_count",
+        "candidate": "MIXED_bonus_credit_after_loss_beyond_gap_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_mean_loss_to_bonus_credit_seconds",
+        "candidate": "MIXED_mean_loss_to_bonus_credit_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_bonus_credit_after_loss_compatible_followup_count",
+        "candidate": "MIXED_bonus_credit_after_loss_compatible_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_bonus_credit_after_loss_same_block_followup_count",
+        "candidate": "MIXED_bonus_credit_after_loss_same_block_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_bonus_credit_after_loss_mean_loss_run_length",
+        "candidate": "MIXED_bonus_credit_after_loss_mean_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_bonus_credit_after_loss_mean_observed_loss_eur",
+        "candidate": "MIXED_bonus_credit_after_loss_mean_observed_loss_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_bonus_credit_after_loss_mean_credit_eur",
+        "candidate": "MIXED_bonus_credit_after_loss_mean_credit_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "candidate": "MIXED_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_mean_first_stake_change_after_deposit",
+        "candidate": "MIXED_mean_first_stake_change_after_deposit",
+        "category": 3,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Game-conditioned financial endpoint comparison"
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "original": "abs_change__REAL_loss_runs",
+        "candidate": "abs_change__REAL_loss_runs",
+        "category": 1,
+        "state_source": "REAL_loss_runs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_max_observed_loss_run",
+        "candidate": "abs_change__REAL_max_observed_loss_run",
+        "category": 1,
+        "state_source": "REAL_max_observed_loss_run",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_mean_observed_loss_run_length",
+        "candidate": "abs_change__REAL_mean_observed_loss_run_length",
+        "category": 1,
+        "state_source": "REAL_mean_observed_loss_run_length",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_observed_run_losses_eur",
+        "candidate": "abs_change__REAL_observed_run_losses_eur",
+        "category": 1,
+        "state_source": "REAL_observed_run_losses_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_complete",
+        "candidate": "abs_change__REAL_loss_complete",
+        "category": 1,
+        "state_source": "REAL_loss_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_truncated",
+        "candidate": "abs_change__REAL_loss_truncated",
+        "category": 1,
+        "state_source": "REAL_loss_truncated",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_zero_followup",
+        "candidate": "abs_change__REAL_loss_zero_followup",
+        "category": 1,
+        "state_source": "REAL_loss_zero_followup",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_truncated_observed",
+        "candidate": "abs_change__REAL_loss_truncated_observed",
+        "category": 1,
+        "state_source": "REAL_loss_truncated_observed",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_prepost_pairs",
+        "candidate": "abs_change__REAL_loss_prepost_pairs",
+        "category": 1,
+        "state_source": "REAL_loss_prepost_pairs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_intensity_pairs",
+        "candidate": "abs_change__REAL_loss_intensity_pairs",
+        "category": 1,
+        "state_source": "REAL_loss_intensity_pairs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_deposit_in_complete_response",
+        "candidate": "abs_change__REAL_loss_deposit_in_complete_response",
+        "category": 1,
+        "state_source": "REAL_loss_deposit_in_complete_response",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_mean_stake_change_complete",
+        "candidate": "abs_change__REAL_loss_mean_stake_change_complete",
+        "category": 4,
+        "state_source": "REAL_loss_mean_stake_change_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_mean_stake_change_truncated",
+        "candidate": "abs_change__REAL_loss_mean_stake_change_truncated",
+        "category": 4,
+        "state_source": "REAL_loss_mean_stake_change_truncated",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_mean_prepost_stake_change",
+        "candidate": "abs_change__REAL_loss_mean_prepost_stake_change",
+        "category": 4,
+        "state_source": "REAL_loss_mean_prepost_stake_change",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_mean_prepost_intensity_change",
+        "candidate": "abs_change__REAL_loss_mean_prepost_intensity_change",
+        "category": 1,
+        "state_source": "REAL_loss_mean_prepost_intensity_change",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_mean_seconds_to_deposit_complete",
+        "candidate": "abs_change__REAL_loss_mean_seconds_to_deposit_complete",
+        "category": 1,
+        "state_source": "REAL_loss_mean_seconds_to_deposit_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_triggers",
+        "candidate": "abs_change__REAL_win_triggers",
+        "category": 1,
+        "state_source": "REAL_win_triggers",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_complete",
+        "candidate": "abs_change__REAL_win_complete",
+        "category": 1,
+        "state_source": "REAL_win_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_truncated",
+        "candidate": "abs_change__REAL_win_truncated",
+        "category": 1,
+        "state_source": "REAL_win_truncated",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_zero_followup",
+        "candidate": "abs_change__REAL_win_zero_followup",
+        "category": 1,
+        "state_source": "REAL_win_zero_followup",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_truncated_observed",
+        "candidate": "abs_change__REAL_win_truncated_observed",
+        "category": 1,
+        "state_source": "REAL_win_truncated_observed",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_prepost_pairs",
+        "candidate": "abs_change__REAL_win_prepost_pairs",
+        "category": 1,
+        "state_source": "REAL_win_prepost_pairs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_intensity_pairs",
+        "candidate": "abs_change__REAL_win_intensity_pairs",
+        "category": 1,
+        "state_source": "REAL_win_intensity_pairs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_deposit_in_complete_response",
+        "candidate": "abs_change__REAL_win_deposit_in_complete_response",
+        "category": 1,
+        "state_source": "REAL_win_deposit_in_complete_response",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_mean_stake_change_complete",
+        "candidate": "abs_change__REAL_win_mean_stake_change_complete",
+        "category": 4,
+        "state_source": "REAL_win_mean_stake_change_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_mean_stake_change_truncated",
+        "candidate": "abs_change__REAL_win_mean_stake_change_truncated",
+        "category": 4,
+        "state_source": "REAL_win_mean_stake_change_truncated",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_mean_prepost_stake_change",
+        "candidate": "abs_change__REAL_win_mean_prepost_stake_change",
+        "category": 4,
+        "state_source": "REAL_win_mean_prepost_stake_change",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_mean_prepost_intensity_change",
+        "candidate": "abs_change__REAL_win_mean_prepost_intensity_change",
+        "category": 1,
+        "state_source": "REAL_win_mean_prepost_intensity_change",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_win_mean_seconds_to_deposit_complete",
+        "candidate": "abs_change__REAL_win_mean_seconds_to_deposit_complete",
+        "category": 1,
+        "state_source": "REAL_win_mean_seconds_to_deposit_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_max_gross_payout_to_stake_multiple",
+        "candidate": "abs_change__REAL_max_gross_payout_to_stake_multiple",
+        "category": 1,
+        "state_source": "REAL_max_gross_payout_to_stake_multiple",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_runs",
+        "candidate": "abs_change__BONUS_loss_runs",
+        "category": 1,
+        "state_source": "BONUS_loss_runs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_max_observed_loss_run",
+        "candidate": "abs_change__BONUS_max_observed_loss_run",
+        "category": 1,
+        "state_source": "BONUS_max_observed_loss_run",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_mean_observed_loss_run_length",
+        "candidate": "abs_change__BONUS_mean_observed_loss_run_length",
+        "category": 1,
+        "state_source": "BONUS_mean_observed_loss_run_length",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_observed_run_losses_eur",
+        "candidate": "abs_change__BONUS_observed_run_losses_eur",
+        "category": 1,
+        "state_source": "BONUS_observed_run_losses_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_complete",
+        "candidate": "abs_change__BONUS_loss_complete",
+        "category": 1,
+        "state_source": "BONUS_loss_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_truncated",
+        "candidate": "abs_change__BONUS_loss_truncated",
+        "category": 1,
+        "state_source": "BONUS_loss_truncated",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_zero_followup",
+        "candidate": "abs_change__BONUS_loss_zero_followup",
+        "category": 1,
+        "state_source": "BONUS_loss_zero_followup",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_truncated_observed",
+        "candidate": "abs_change__BONUS_loss_truncated_observed",
+        "category": 1,
+        "state_source": "BONUS_loss_truncated_observed",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_prepost_pairs",
+        "candidate": "abs_change__BONUS_loss_prepost_pairs",
+        "category": 1,
+        "state_source": "BONUS_loss_prepost_pairs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_intensity_pairs",
+        "candidate": "abs_change__BONUS_loss_intensity_pairs",
+        "category": 1,
+        "state_source": "BONUS_loss_intensity_pairs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_deposit_in_complete_response",
+        "candidate": "abs_change__BONUS_loss_deposit_in_complete_response",
+        "category": 1,
+        "state_source": "BONUS_loss_deposit_in_complete_response",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_mean_stake_change_complete",
+        "candidate": "abs_change__BONUS_loss_mean_stake_change_complete",
+        "category": 4,
+        "state_source": "BONUS_loss_mean_stake_change_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_mean_stake_change_truncated",
+        "candidate": "abs_change__BONUS_loss_mean_stake_change_truncated",
+        "category": 4,
+        "state_source": "BONUS_loss_mean_stake_change_truncated",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_mean_prepost_stake_change",
+        "candidate": "abs_change__BONUS_loss_mean_prepost_stake_change",
+        "category": 4,
+        "state_source": "BONUS_loss_mean_prepost_stake_change",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_mean_prepost_intensity_change",
+        "candidate": "abs_change__BONUS_loss_mean_prepost_intensity_change",
+        "category": 1,
+        "state_source": "BONUS_loss_mean_prepost_intensity_change",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_mean_seconds_to_deposit_complete",
+        "candidate": "abs_change__BONUS_loss_mean_seconds_to_deposit_complete",
+        "category": 1,
+        "state_source": "BONUS_loss_mean_seconds_to_deposit_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_triggers",
+        "candidate": "abs_change__BONUS_win_triggers",
+        "category": 1,
+        "state_source": "BONUS_win_triggers",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_complete",
+        "candidate": "abs_change__BONUS_win_complete",
+        "category": 1,
+        "state_source": "BONUS_win_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_truncated",
+        "candidate": "abs_change__BONUS_win_truncated",
+        "category": 1,
+        "state_source": "BONUS_win_truncated",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_zero_followup",
+        "candidate": "abs_change__BONUS_win_zero_followup",
+        "category": 1,
+        "state_source": "BONUS_win_zero_followup",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_truncated_observed",
+        "candidate": "abs_change__BONUS_win_truncated_observed",
+        "category": 1,
+        "state_source": "BONUS_win_truncated_observed",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_prepost_pairs",
+        "candidate": "abs_change__BONUS_win_prepost_pairs",
+        "category": 1,
+        "state_source": "BONUS_win_prepost_pairs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_intensity_pairs",
+        "candidate": "abs_change__BONUS_win_intensity_pairs",
+        "category": 1,
+        "state_source": "BONUS_win_intensity_pairs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_deposit_in_complete_response",
+        "candidate": "abs_change__BONUS_win_deposit_in_complete_response",
+        "category": 1,
+        "state_source": "BONUS_win_deposit_in_complete_response",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_mean_stake_change_complete",
+        "candidate": "abs_change__BONUS_win_mean_stake_change_complete",
+        "category": 4,
+        "state_source": "BONUS_win_mean_stake_change_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_mean_stake_change_truncated",
+        "candidate": "abs_change__BONUS_win_mean_stake_change_truncated",
+        "category": 4,
+        "state_source": "BONUS_win_mean_stake_change_truncated",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_mean_prepost_stake_change",
+        "candidate": "abs_change__BONUS_win_mean_prepost_stake_change",
+        "category": 4,
+        "state_source": "BONUS_win_mean_prepost_stake_change",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_mean_prepost_intensity_change",
+        "candidate": "abs_change__BONUS_win_mean_prepost_intensity_change",
+        "category": 1,
+        "state_source": "BONUS_win_mean_prepost_intensity_change",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_win_mean_seconds_to_deposit_complete",
+        "candidate": "abs_change__BONUS_win_mean_seconds_to_deposit_complete",
+        "category": 1,
+        "state_source": "BONUS_win_mean_seconds_to_deposit_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_max_gross_payout_to_stake_multiple",
+        "candidate": "abs_change__BONUS_max_gross_payout_to_stake_multiple",
+        "category": 1,
+        "state_source": "BONUS_max_gross_payout_to_stake_multiple",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_runs",
+        "candidate": "abs_change__MIXED_loss_runs",
+        "category": 1,
+        "state_source": "MIXED_loss_runs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_max_observed_loss_run",
+        "candidate": "abs_change__MIXED_max_observed_loss_run",
+        "category": 1,
+        "state_source": "MIXED_max_observed_loss_run",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_mean_observed_loss_run_length",
+        "candidate": "abs_change__MIXED_mean_observed_loss_run_length",
+        "category": 1,
+        "state_source": "MIXED_mean_observed_loss_run_length",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_observed_run_losses_eur",
+        "candidate": "abs_change__MIXED_observed_run_losses_eur",
+        "category": 1,
+        "state_source": "MIXED_observed_run_losses_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_complete",
+        "candidate": "abs_change__MIXED_loss_complete",
+        "category": 1,
+        "state_source": "MIXED_loss_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_truncated",
+        "candidate": "abs_change__MIXED_loss_truncated",
+        "category": 1,
+        "state_source": "MIXED_loss_truncated",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_zero_followup",
+        "candidate": "abs_change__MIXED_loss_zero_followup",
+        "category": 1,
+        "state_source": "MIXED_loss_zero_followup",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_truncated_observed",
+        "candidate": "abs_change__MIXED_loss_truncated_observed",
+        "category": 1,
+        "state_source": "MIXED_loss_truncated_observed",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_prepost_pairs",
+        "candidate": "abs_change__MIXED_loss_prepost_pairs",
+        "category": 1,
+        "state_source": "MIXED_loss_prepost_pairs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_intensity_pairs",
+        "candidate": "abs_change__MIXED_loss_intensity_pairs",
+        "category": 1,
+        "state_source": "MIXED_loss_intensity_pairs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_deposit_in_complete_response",
+        "candidate": "abs_change__MIXED_loss_deposit_in_complete_response",
+        "category": 1,
+        "state_source": "MIXED_loss_deposit_in_complete_response",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_mean_stake_change_complete",
+        "candidate": "abs_change__MIXED_loss_mean_stake_change_complete",
+        "category": 4,
+        "state_source": "MIXED_loss_mean_stake_change_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_mean_stake_change_truncated",
+        "candidate": "abs_change__MIXED_loss_mean_stake_change_truncated",
+        "category": 4,
+        "state_source": "MIXED_loss_mean_stake_change_truncated",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_mean_prepost_stake_change",
+        "candidate": "abs_change__MIXED_loss_mean_prepost_stake_change",
+        "category": 4,
+        "state_source": "MIXED_loss_mean_prepost_stake_change",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_mean_prepost_intensity_change",
+        "candidate": "abs_change__MIXED_loss_mean_prepost_intensity_change",
+        "category": 1,
+        "state_source": "MIXED_loss_mean_prepost_intensity_change",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_mean_seconds_to_deposit_complete",
+        "candidate": "abs_change__MIXED_loss_mean_seconds_to_deposit_complete",
+        "category": 1,
+        "state_source": "MIXED_loss_mean_seconds_to_deposit_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_triggers",
+        "candidate": "abs_change__MIXED_win_triggers",
+        "category": 1,
+        "state_source": "MIXED_win_triggers",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_complete",
+        "candidate": "abs_change__MIXED_win_complete",
+        "category": 1,
+        "state_source": "MIXED_win_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_truncated",
+        "candidate": "abs_change__MIXED_win_truncated",
+        "category": 1,
+        "state_source": "MIXED_win_truncated",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_zero_followup",
+        "candidate": "abs_change__MIXED_win_zero_followup",
+        "category": 1,
+        "state_source": "MIXED_win_zero_followup",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_truncated_observed",
+        "candidate": "abs_change__MIXED_win_truncated_observed",
+        "category": 1,
+        "state_source": "MIXED_win_truncated_observed",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_prepost_pairs",
+        "candidate": "abs_change__MIXED_win_prepost_pairs",
+        "category": 1,
+        "state_source": "MIXED_win_prepost_pairs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_intensity_pairs",
+        "candidate": "abs_change__MIXED_win_intensity_pairs",
+        "category": 1,
+        "state_source": "MIXED_win_intensity_pairs",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_deposit_in_complete_response",
+        "candidate": "abs_change__MIXED_win_deposit_in_complete_response",
+        "category": 1,
+        "state_source": "MIXED_win_deposit_in_complete_response",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_mean_stake_change_complete",
+        "candidate": "abs_change__MIXED_win_mean_stake_change_complete",
+        "category": 4,
+        "state_source": "MIXED_win_mean_stake_change_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_mean_stake_change_truncated",
+        "candidate": "abs_change__MIXED_win_mean_stake_change_truncated",
+        "category": 4,
+        "state_source": "MIXED_win_mean_stake_change_truncated",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_mean_prepost_stake_change",
+        "candidate": "abs_change__MIXED_win_mean_prepost_stake_change",
+        "category": 4,
+        "state_source": "MIXED_win_mean_prepost_stake_change",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_mean_prepost_intensity_change",
+        "candidate": "abs_change__MIXED_win_mean_prepost_intensity_change",
+        "category": 1,
+        "state_source": "MIXED_win_mean_prepost_intensity_change",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_win_mean_seconds_to_deposit_complete",
+        "candidate": "abs_change__MIXED_win_mean_seconds_to_deposit_complete",
+        "category": 1,
+        "state_source": "MIXED_win_mean_seconds_to_deposit_complete",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_max_gross_payout_to_stake_multiple",
+        "candidate": "abs_change__MIXED_max_gross_payout_to_stake_multiple",
+        "category": 1,
+        "state_source": "MIXED_max_gross_payout_to_stake_multiple",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_loss_deposit_links",
+        "candidate": "abs_change__REAL_loss_deposit_links",
+        "category": 1,
+        "state_source": "REAL_loss_deposit_links",
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "abs_change__REAL_loss_deposit_links_beyond_gap",
+        "candidate": "abs_change__REAL_loss_deposit_links_beyond_gap",
+        "category": 1,
+        "state_source": "REAL_loss_deposit_links_beyond_gap",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_mean_loss_to_deposit_seconds",
+        "candidate": "abs_change__REAL_mean_loss_to_deposit_seconds",
+        "category": 1,
+        "state_source": "REAL_mean_loss_to_deposit_seconds",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_deposit_after_loss_compatible_followup_count",
+        "candidate": "abs_change__REAL_deposit_after_loss_compatible_followup_count",
+        "category": 1,
+        "state_source": "REAL_deposit_after_loss_compatible_followup_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_deposit_after_loss_same_block_followup_count",
+        "candidate": "abs_change__REAL_deposit_after_loss_same_block_followup_count",
+        "category": 1,
+        "state_source": "REAL_deposit_after_loss_same_block_followup_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_deposit_after_loss_mean_loss_run_length",
+        "candidate": "abs_change__REAL_deposit_after_loss_mean_loss_run_length",
+        "category": 1,
+        "state_source": "REAL_deposit_after_loss_mean_loss_run_length",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_deposit_after_loss_mean_observed_loss_eur",
+        "candidate": "abs_change__REAL_deposit_after_loss_mean_observed_loss_eur",
+        "category": 1,
+        "state_source": "REAL_deposit_after_loss_mean_observed_loss_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_deposit_after_loss_mean_deposit_eur",
+        "candidate": "abs_change__REAL_deposit_after_loss_mean_deposit_eur",
+        "category": 1,
+        "state_source": "REAL_deposit_after_loss_mean_deposit_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_deposit_after_loss_mean_deposit_to_round_seconds",
+        "candidate": "abs_change__REAL_deposit_after_loss_mean_deposit_to_round_seconds",
+        "category": 1,
+        "state_source": "REAL_deposit_after_loss_mean_deposit_to_round_seconds",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_bonus_credit_after_loss_count",
+        "candidate": "abs_change__REAL_bonus_credit_after_loss_count",
+        "category": 1,
+        "state_source": "REAL_bonus_credit_after_loss_count",
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "abs_change__REAL_bonus_credit_after_loss_beyond_gap_count",
+        "candidate": "abs_change__REAL_bonus_credit_after_loss_beyond_gap_count",
+        "category": 1,
+        "state_source": "REAL_bonus_credit_after_loss_beyond_gap_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_mean_loss_to_bonus_credit_seconds",
+        "candidate": "abs_change__REAL_mean_loss_to_bonus_credit_seconds",
+        "category": 1,
+        "state_source": "REAL_mean_loss_to_bonus_credit_seconds",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_bonus_credit_after_loss_compatible_followup_count",
+        "candidate": "abs_change__REAL_bonus_credit_after_loss_compatible_followup_count",
+        "category": 1,
+        "state_source": "REAL_bonus_credit_after_loss_compatible_followup_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_bonus_credit_after_loss_same_block_followup_count",
+        "candidate": "abs_change__REAL_bonus_credit_after_loss_same_block_followup_count",
+        "category": 1,
+        "state_source": "REAL_bonus_credit_after_loss_same_block_followup_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_bonus_credit_after_loss_mean_loss_run_length",
+        "candidate": "abs_change__REAL_bonus_credit_after_loss_mean_loss_run_length",
+        "category": 1,
+        "state_source": "REAL_bonus_credit_after_loss_mean_loss_run_length",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_bonus_credit_after_loss_mean_observed_loss_eur",
+        "candidate": "abs_change__REAL_bonus_credit_after_loss_mean_observed_loss_eur",
+        "category": 1,
+        "state_source": "REAL_bonus_credit_after_loss_mean_observed_loss_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_bonus_credit_after_loss_mean_credit_eur",
+        "candidate": "abs_change__REAL_bonus_credit_after_loss_mean_credit_eur",
+        "category": 1,
+        "state_source": "REAL_bonus_credit_after_loss_mean_credit_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "candidate": "abs_change__REAL_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "category": 1,
+        "state_source": "REAL_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__REAL_mean_first_stake_change_after_deposit",
+        "candidate": "abs_change__REAL_mean_first_stake_change_after_deposit",
+        "category": 4,
+        "state_source": "REAL_mean_first_stake_change_after_deposit",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_loss_deposit_links",
+        "candidate": "abs_change__BONUS_loss_deposit_links",
+        "category": 1,
+        "state_source": "BONUS_loss_deposit_links",
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "abs_change__BONUS_loss_deposit_links_beyond_gap",
+        "candidate": "abs_change__BONUS_loss_deposit_links_beyond_gap",
+        "category": 1,
+        "state_source": "BONUS_loss_deposit_links_beyond_gap",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_mean_loss_to_deposit_seconds",
+        "candidate": "abs_change__BONUS_mean_loss_to_deposit_seconds",
+        "category": 1,
+        "state_source": "BONUS_mean_loss_to_deposit_seconds",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_deposit_after_loss_compatible_followup_count",
+        "candidate": "abs_change__BONUS_deposit_after_loss_compatible_followup_count",
+        "category": 1,
+        "state_source": "BONUS_deposit_after_loss_compatible_followup_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_deposit_after_loss_same_block_followup_count",
+        "candidate": "abs_change__BONUS_deposit_after_loss_same_block_followup_count",
+        "category": 1,
+        "state_source": "BONUS_deposit_after_loss_same_block_followup_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_deposit_after_loss_mean_loss_run_length",
+        "candidate": "abs_change__BONUS_deposit_after_loss_mean_loss_run_length",
+        "category": 1,
+        "state_source": "BONUS_deposit_after_loss_mean_loss_run_length",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_deposit_after_loss_mean_observed_loss_eur",
+        "candidate": "abs_change__BONUS_deposit_after_loss_mean_observed_loss_eur",
+        "category": 1,
+        "state_source": "BONUS_deposit_after_loss_mean_observed_loss_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_deposit_after_loss_mean_deposit_eur",
+        "candidate": "abs_change__BONUS_deposit_after_loss_mean_deposit_eur",
+        "category": 1,
+        "state_source": "BONUS_deposit_after_loss_mean_deposit_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_deposit_after_loss_mean_deposit_to_round_seconds",
+        "candidate": "abs_change__BONUS_deposit_after_loss_mean_deposit_to_round_seconds",
+        "category": 1,
+        "state_source": "BONUS_deposit_after_loss_mean_deposit_to_round_seconds",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_bonus_credit_after_loss_count",
+        "candidate": "abs_change__BONUS_bonus_credit_after_loss_count",
+        "category": 1,
+        "state_source": "BONUS_bonus_credit_after_loss_count",
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "abs_change__BONUS_bonus_credit_after_loss_beyond_gap_count",
+        "candidate": "abs_change__BONUS_bonus_credit_after_loss_beyond_gap_count",
+        "category": 1,
+        "state_source": "BONUS_bonus_credit_after_loss_beyond_gap_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_mean_loss_to_bonus_credit_seconds",
+        "candidate": "abs_change__BONUS_mean_loss_to_bonus_credit_seconds",
+        "category": 1,
+        "state_source": "BONUS_mean_loss_to_bonus_credit_seconds",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_bonus_credit_after_loss_compatible_followup_count",
+        "candidate": "abs_change__BONUS_bonus_credit_after_loss_compatible_followup_count",
+        "category": 1,
+        "state_source": "BONUS_bonus_credit_after_loss_compatible_followup_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_bonus_credit_after_loss_same_block_followup_count",
+        "candidate": "abs_change__BONUS_bonus_credit_after_loss_same_block_followup_count",
+        "category": 1,
+        "state_source": "BONUS_bonus_credit_after_loss_same_block_followup_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_bonus_credit_after_loss_mean_loss_run_length",
+        "candidate": "abs_change__BONUS_bonus_credit_after_loss_mean_loss_run_length",
+        "category": 1,
+        "state_source": "BONUS_bonus_credit_after_loss_mean_loss_run_length",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_bonus_credit_after_loss_mean_observed_loss_eur",
+        "candidate": "abs_change__BONUS_bonus_credit_after_loss_mean_observed_loss_eur",
+        "category": 1,
+        "state_source": "BONUS_bonus_credit_after_loss_mean_observed_loss_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_bonus_credit_after_loss_mean_credit_eur",
+        "candidate": "abs_change__BONUS_bonus_credit_after_loss_mean_credit_eur",
+        "category": 1,
+        "state_source": "BONUS_bonus_credit_after_loss_mean_credit_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "candidate": "abs_change__BONUS_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "category": 1,
+        "state_source": "BONUS_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__BONUS_mean_first_stake_change_after_deposit",
+        "candidate": "abs_change__BONUS_mean_first_stake_change_after_deposit",
+        "category": 4,
+        "state_source": "BONUS_mean_first_stake_change_after_deposit",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_loss_deposit_links",
+        "candidate": "abs_change__MIXED_loss_deposit_links",
+        "category": 1,
+        "state_source": "MIXED_loss_deposit_links",
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "abs_change__MIXED_loss_deposit_links_beyond_gap",
+        "candidate": "abs_change__MIXED_loss_deposit_links_beyond_gap",
+        "category": 1,
+        "state_source": "MIXED_loss_deposit_links_beyond_gap",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_mean_loss_to_deposit_seconds",
+        "candidate": "abs_change__MIXED_mean_loss_to_deposit_seconds",
+        "category": 1,
+        "state_source": "MIXED_mean_loss_to_deposit_seconds",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_deposit_after_loss_compatible_followup_count",
+        "candidate": "abs_change__MIXED_deposit_after_loss_compatible_followup_count",
+        "category": 1,
+        "state_source": "MIXED_deposit_after_loss_compatible_followup_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_deposit_after_loss_same_block_followup_count",
+        "candidate": "abs_change__MIXED_deposit_after_loss_same_block_followup_count",
+        "category": 1,
+        "state_source": "MIXED_deposit_after_loss_same_block_followup_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_deposit_after_loss_mean_loss_run_length",
+        "candidate": "abs_change__MIXED_deposit_after_loss_mean_loss_run_length",
+        "category": 1,
+        "state_source": "MIXED_deposit_after_loss_mean_loss_run_length",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_deposit_after_loss_mean_observed_loss_eur",
+        "candidate": "abs_change__MIXED_deposit_after_loss_mean_observed_loss_eur",
+        "category": 1,
+        "state_source": "MIXED_deposit_after_loss_mean_observed_loss_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_deposit_after_loss_mean_deposit_eur",
+        "candidate": "abs_change__MIXED_deposit_after_loss_mean_deposit_eur",
+        "category": 1,
+        "state_source": "MIXED_deposit_after_loss_mean_deposit_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_deposit_after_loss_mean_deposit_to_round_seconds",
+        "candidate": "abs_change__MIXED_deposit_after_loss_mean_deposit_to_round_seconds",
+        "category": 1,
+        "state_source": "MIXED_deposit_after_loss_mean_deposit_to_round_seconds",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_bonus_credit_after_loss_count",
+        "candidate": "abs_change__MIXED_bonus_credit_after_loss_count",
+        "category": 1,
+        "state_source": "MIXED_bonus_credit_after_loss_count",
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "abs_change__MIXED_bonus_credit_after_loss_beyond_gap_count",
+        "candidate": "abs_change__MIXED_bonus_credit_after_loss_beyond_gap_count",
+        "category": 1,
+        "state_source": "MIXED_bonus_credit_after_loss_beyond_gap_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_mean_loss_to_bonus_credit_seconds",
+        "candidate": "abs_change__MIXED_mean_loss_to_bonus_credit_seconds",
+        "category": 1,
+        "state_source": "MIXED_mean_loss_to_bonus_credit_seconds",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_bonus_credit_after_loss_compatible_followup_count",
+        "candidate": "abs_change__MIXED_bonus_credit_after_loss_compatible_followup_count",
+        "category": 1,
+        "state_source": "MIXED_bonus_credit_after_loss_compatible_followup_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_bonus_credit_after_loss_same_block_followup_count",
+        "candidate": "abs_change__MIXED_bonus_credit_after_loss_same_block_followup_count",
+        "category": 1,
+        "state_source": "MIXED_bonus_credit_after_loss_same_block_followup_count",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_bonus_credit_after_loss_mean_loss_run_length",
+        "candidate": "abs_change__MIXED_bonus_credit_after_loss_mean_loss_run_length",
+        "category": 1,
+        "state_source": "MIXED_bonus_credit_after_loss_mean_loss_run_length",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_bonus_credit_after_loss_mean_observed_loss_eur",
+        "candidate": "abs_change__MIXED_bonus_credit_after_loss_mean_observed_loss_eur",
+        "category": 1,
+        "state_source": "MIXED_bonus_credit_after_loss_mean_observed_loss_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_bonus_credit_after_loss_mean_credit_eur",
+        "candidate": "abs_change__MIXED_bonus_credit_after_loss_mean_credit_eur",
+        "category": 1,
+        "state_source": "MIXED_bonus_credit_after_loss_mean_credit_eur",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "candidate": "abs_change__MIXED_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "category": 1,
+        "state_source": "MIXED_bonus_credit_after_loss_mean_credit_to_round_seconds",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "abs_change__MIXED_mean_first_stake_change_after_deposit",
+        "candidate": "abs_change__MIXED_mean_first_stake_change_after_deposit",
+        "category": 4,
+        "state_source": "MIXED_mean_first_stake_change_after_deposit",
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_deposit_after_loss_count",
+        "candidate": "REAL_cross_deposit_after_loss_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "REAL_cross_deposit_after_loss_origin_loss_run_length",
+        "candidate": "REAL_cross_deposit_after_loss_origin_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_deposit_after_loss_origin_loss_amount_eur",
+        "candidate": "REAL_cross_deposit_after_loss_origin_loss_amount_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_deposit_after_loss_total_amount_eur",
+        "candidate": "REAL_cross_deposit_after_loss_total_amount_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_deposit_after_loss_mean_loss_to_event_seconds",
+        "candidate": "REAL_cross_deposit_after_loss_mean_loss_to_event_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_deposit_after_loss_followup_count",
+        "candidate": "REAL_cross_deposit_after_loss_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_deposit_after_loss_mean_event_to_round_seconds",
+        "candidate": "REAL_cross_deposit_after_loss_mean_event_to_round_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_deposit_after_loss_mean_first_stake_change",
+        "candidate": "REAL_cross_deposit_after_loss_mean_first_stake_change",
+        "category": 3,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Game-conditioned financial endpoint comparison"
+        ]
+      },
+      {
+        "original": "REAL_cross_deposit_after_loss_followup_real_count",
+        "candidate": "REAL_cross_deposit_after_loss_followup_real_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_deposit_after_loss_followup_bonus_count",
+        "candidate": "REAL_cross_deposit_after_loss_followup_bonus_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_deposit_after_loss_followup_mixed_count",
+        "candidate": "REAL_cross_deposit_after_loss_followup_mixed_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_bonus_credit_after_loss_count",
+        "candidate": "REAL_cross_bonus_credit_after_loss_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "REAL_cross_bonus_credit_after_loss_origin_loss_run_length",
+        "candidate": "REAL_cross_bonus_credit_after_loss_origin_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_bonus_credit_after_loss_origin_loss_amount_eur",
+        "candidate": "REAL_cross_bonus_credit_after_loss_origin_loss_amount_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_bonus_credit_after_loss_total_amount_eur",
+        "candidate": "REAL_cross_bonus_credit_after_loss_total_amount_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_bonus_credit_after_loss_mean_loss_to_event_seconds",
+        "candidate": "REAL_cross_bonus_credit_after_loss_mean_loss_to_event_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_bonus_credit_after_loss_followup_count",
+        "candidate": "REAL_cross_bonus_credit_after_loss_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_bonus_credit_after_loss_mean_event_to_round_seconds",
+        "candidate": "REAL_cross_bonus_credit_after_loss_mean_event_to_round_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_bonus_credit_after_loss_mean_first_stake_change",
+        "candidate": "REAL_cross_bonus_credit_after_loss_mean_first_stake_change",
+        "category": 3,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Game-conditioned financial endpoint comparison"
+        ]
+      },
+      {
+        "original": "REAL_cross_bonus_credit_after_loss_followup_real_count",
+        "candidate": "REAL_cross_bonus_credit_after_loss_followup_real_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_bonus_credit_after_loss_followup_bonus_count",
+        "candidate": "REAL_cross_bonus_credit_after_loss_followup_bonus_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "REAL_cross_bonus_credit_after_loss_followup_mixed_count",
+        "candidate": "REAL_cross_bonus_credit_after_loss_followup_mixed_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_deposit_after_loss_count",
+        "candidate": "BONUS_cross_deposit_after_loss_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "BONUS_cross_deposit_after_loss_origin_loss_run_length",
+        "candidate": "BONUS_cross_deposit_after_loss_origin_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_deposit_after_loss_origin_loss_amount_eur",
+        "candidate": "BONUS_cross_deposit_after_loss_origin_loss_amount_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_deposit_after_loss_total_amount_eur",
+        "candidate": "BONUS_cross_deposit_after_loss_total_amount_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_deposit_after_loss_mean_loss_to_event_seconds",
+        "candidate": "BONUS_cross_deposit_after_loss_mean_loss_to_event_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_deposit_after_loss_followup_count",
+        "candidate": "BONUS_cross_deposit_after_loss_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_deposit_after_loss_mean_event_to_round_seconds",
+        "candidate": "BONUS_cross_deposit_after_loss_mean_event_to_round_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_deposit_after_loss_mean_first_stake_change",
+        "candidate": "BONUS_cross_deposit_after_loss_mean_first_stake_change",
+        "category": 3,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Game-conditioned financial endpoint comparison"
+        ]
+      },
+      {
+        "original": "BONUS_cross_deposit_after_loss_followup_real_count",
+        "candidate": "BONUS_cross_deposit_after_loss_followup_real_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_deposit_after_loss_followup_bonus_count",
+        "candidate": "BONUS_cross_deposit_after_loss_followup_bonus_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_deposit_after_loss_followup_mixed_count",
+        "candidate": "BONUS_cross_deposit_after_loss_followup_mixed_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_bonus_credit_after_loss_count",
+        "candidate": "BONUS_cross_bonus_credit_after_loss_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "BONUS_cross_bonus_credit_after_loss_origin_loss_run_length",
+        "candidate": "BONUS_cross_bonus_credit_after_loss_origin_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_bonus_credit_after_loss_origin_loss_amount_eur",
+        "candidate": "BONUS_cross_bonus_credit_after_loss_origin_loss_amount_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_bonus_credit_after_loss_total_amount_eur",
+        "candidate": "BONUS_cross_bonus_credit_after_loss_total_amount_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_bonus_credit_after_loss_mean_loss_to_event_seconds",
+        "candidate": "BONUS_cross_bonus_credit_after_loss_mean_loss_to_event_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_bonus_credit_after_loss_followup_count",
+        "candidate": "BONUS_cross_bonus_credit_after_loss_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_bonus_credit_after_loss_mean_event_to_round_seconds",
+        "candidate": "BONUS_cross_bonus_credit_after_loss_mean_event_to_round_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_bonus_credit_after_loss_mean_first_stake_change",
+        "candidate": "BONUS_cross_bonus_credit_after_loss_mean_first_stake_change",
+        "category": 3,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Game-conditioned financial endpoint comparison"
+        ]
+      },
+      {
+        "original": "BONUS_cross_bonus_credit_after_loss_followup_real_count",
+        "candidate": "BONUS_cross_bonus_credit_after_loss_followup_real_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_bonus_credit_after_loss_followup_bonus_count",
+        "candidate": "BONUS_cross_bonus_credit_after_loss_followup_bonus_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "BONUS_cross_bonus_credit_after_loss_followup_mixed_count",
+        "candidate": "BONUS_cross_bonus_credit_after_loss_followup_mixed_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_deposit_after_loss_count",
+        "candidate": "MIXED_cross_deposit_after_loss_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "MIXED_cross_deposit_after_loss_origin_loss_run_length",
+        "candidate": "MIXED_cross_deposit_after_loss_origin_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_deposit_after_loss_origin_loss_amount_eur",
+        "candidate": "MIXED_cross_deposit_after_loss_origin_loss_amount_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_deposit_after_loss_total_amount_eur",
+        "candidate": "MIXED_cross_deposit_after_loss_total_amount_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_deposit_after_loss_mean_loss_to_event_seconds",
+        "candidate": "MIXED_cross_deposit_after_loss_mean_loss_to_event_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_deposit_after_loss_followup_count",
+        "candidate": "MIXED_cross_deposit_after_loss_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_deposit_after_loss_mean_event_to_round_seconds",
+        "candidate": "MIXED_cross_deposit_after_loss_mean_event_to_round_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_deposit_after_loss_mean_first_stake_change",
+        "candidate": "MIXED_cross_deposit_after_loss_mean_first_stake_change",
+        "category": 3,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Game-conditioned financial endpoint comparison"
+        ]
+      },
+      {
+        "original": "MIXED_cross_deposit_after_loss_followup_real_count",
+        "candidate": "MIXED_cross_deposit_after_loss_followup_real_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_deposit_after_loss_followup_bonus_count",
+        "candidate": "MIXED_cross_deposit_after_loss_followup_bonus_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_deposit_after_loss_followup_mixed_count",
+        "candidate": "MIXED_cross_deposit_after_loss_followup_mixed_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_bonus_credit_after_loss_count",
+        "candidate": "MIXED_cross_bonus_credit_after_loss_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Separate game identity and stake availability from association count"
+        ]
+      },
+      {
+        "original": "MIXED_cross_bonus_credit_after_loss_origin_loss_run_length",
+        "candidate": "MIXED_cross_bonus_credit_after_loss_origin_loss_run_length",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_bonus_credit_after_loss_origin_loss_amount_eur",
+        "candidate": "MIXED_cross_bonus_credit_after_loss_origin_loss_amount_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_bonus_credit_after_loss_total_amount_eur",
+        "candidate": "MIXED_cross_bonus_credit_after_loss_total_amount_eur",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_bonus_credit_after_loss_mean_loss_to_event_seconds",
+        "candidate": "MIXED_cross_bonus_credit_after_loss_mean_loss_to_event_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_bonus_credit_after_loss_followup_count",
+        "candidate": "MIXED_cross_bonus_credit_after_loss_followup_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_bonus_credit_after_loss_mean_event_to_round_seconds",
+        "candidate": "MIXED_cross_bonus_credit_after_loss_mean_event_to_round_seconds",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_bonus_credit_after_loss_mean_first_stake_change",
+        "candidate": "MIXED_cross_bonus_credit_after_loss_mean_first_stake_change",
+        "category": 3,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": [
+          "Game-conditioned financial endpoint comparison"
+        ]
+      },
+      {
+        "original": "MIXED_cross_bonus_credit_after_loss_followup_real_count",
+        "candidate": "MIXED_cross_bonus_credit_after_loss_followup_real_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_bonus_credit_after_loss_followup_bonus_count",
+        "candidate": "MIXED_cross_bonus_credit_after_loss_followup_bonus_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      },
+      {
+        "original": "MIXED_cross_bonus_credit_after_loss_followup_mixed_count",
+        "candidate": "MIXED_cross_bonus_credit_after_loss_followup_mixed_count",
+        "category": 1,
+        "state_source": null,
+        "preservation": "exact_original",
+        "supplemental_review": []
+      }
+    ]
+  }
+}

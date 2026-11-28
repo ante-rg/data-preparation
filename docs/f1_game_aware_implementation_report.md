@@ -1,0 +1,1 @@
+../artifacts/docs/f1_game_aware_implementation_report.md

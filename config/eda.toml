@@ -2,7 +2,7 @@
 # starts a new session. Ambiguous/unknown events and missing event_order spans
 # also break round continuity. Financial events do not extend a session.
 session_gap_minutes = [15, 30, 60]
-primary_session_gap_minutes = 30
+# No primary session gap selected: keep all three as sensitivity analyses.
 # Optional explicit timezone-aware bounds: [start, end). Empty = full history.
 observation_start = ""
 observation_end = ""
@@ -12,3 +12,8 @@ observation_end = ""
 max_player_plots = 20
 # Each Markdown table is truncated; the linked CSV remains complete.
 report_row_limit = 50
+
+# Detailed round/deposit event-pair exports are opt-in; compact gap_summary is always written.
+export_event_intervals = false
+# Retrospective windows: (last selected event - days, last selected event].
+descriptive_window_days = [7, 14, 30]
