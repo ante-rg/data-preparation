@@ -17,12 +17,12 @@ The `full-training` scope uses the exact locked Training membership. Its order s
 
 ## Terminal execution and recovery
 
-Run from the repository root with the combined environment. For checkpoint-based commands, first restore the private working paths from the [Data Engineering archive](../README.md#continue-the-approved-historical-checkpoints). Logs and row-level artifacts live in owner-only processed storage. The following commands describe the initial Training preparation with its matching source snapshot and original path bindings. For the accepted Training generation or its frozen applications, use the respective pinned continuation commands below. [Replay, continuation and fresh extraction](population_workflows.md)
+**Historical replay and continuation for the data owner.** The commands below record the original Training preparation, continuation and frozen publication. They require the matching source snapshot, authenticated runtime and original path bindings. The ML Engineer delivery intentionally excludes raw histories, private identity and split-lock material, historical extraction checkpoints, and owner-only audit logs and row-level verification evidence. Links into `data/archive/` throughout this record require owner access. For checkpoint-based replay, restore the retained inputs in the private workspace. For reading and verifying the published datasets, follow the [ML Engineer handoff](ml_engineer_handoff.md). [Historical replay workflow](population_workflows.md#historical-replay-and-continuation)
 
 ```bash
 umask 077
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-population_python="\${population_python:-.venv-population/bin/python}"
+population_python="${population_python:-.venv-population/bin/python}"
 population_logs=data/processed/population/training-logs
 mkdir -p "$population_logs"
 population() {

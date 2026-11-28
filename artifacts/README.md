@@ -7,11 +7,11 @@ The [root README](../README.md) is the operational entry point. This archive rec
 | `root/` | Historical README, [research roadmap](root/research_roadmap.md) and audit reports |
 | `docs/` | Session preflight, bounded experiment reports, scientific decisions, coverage reviews and [research timeline](docs/research_status.md) |
 | `audit/` | Superseded standalone oracles and profiling runners |
-| `source/` | [Verified source-only snapshot](source/README.md) of the original Training plan implementation |
+| `source/` | [Source-only snapshot](source/original-training-source.tar.gz) of the original Training plan implementation and its [SHA-256 checksum](source/original-training-source.sha256) |
 
 The [path index](path-index.json) maps historical paths. Some documents describe the original checkout and refer to superseded payloads. P480 and P960 aggregate findings and release identities remain in the [profiling report](docs/population_profiling_report.md). Replaying archived scripts may require the original checkout and inputs.
 
-Published releases live in `data/processed/`. Retained private checkpoints and report evidence are stored under the Git-ignored `data/archive/` tree.
+Published releases live in `data/processed/`. Historical replay instructions are for the data owner. The ML Engineer delivery intentionally excludes raw histories, private identity and split-lock material, historical extraction checkpoints, and owner-only audit logs and row-level verification evidence. Retained private evidence is stored under the Git-ignored `data/archive/` tree. [Historical replay workflow](../docs/population_workflows.md#historical-replay-and-continuation)
 
 ## Representation decisions
 
