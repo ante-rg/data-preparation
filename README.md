@@ -15,8 +15,6 @@ population_python=.venv-population/bin/python
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 ```
 
-The private Data Engineering workspace can reuse `data/archive/processed/session_common/.f4-session-venv/bin/python` as `population_python`.
-
 Use `gambling_research.runtime` for pipeline commands so pandas uses the recorded string storage.
 
 ## Read and verify
@@ -33,7 +31,7 @@ The example opens one indexed partition, reads each family on both observation s
 ## Data layout
 
 - `data/processed/` is the published feature handoff. It contains the three final releases and the final index, including the verification receipt, freeze approval and deferred or excluded definitions. Preserve each release's internal `.current` symlink when copying the tree.
-- `data/archive/` is owner-only Data Engineering storage for provider inputs, Common shards and outcomes, split and identity material, approved recovery checkpoints, verification evidence and the pinned environment. The `data/raw` symlink preserves the locked provider paths. Retained private report exports live under `data/archive/reports/`.
+- `data/raw/` contains the p1 and p2 provider trees at the original locked paths. `data/archive/` is owner-only Data Engineering storage for historical inputs, Common shards and outcomes, split and identity material, recovery checkpoints, and verification evidence. Retained private report exports live under `data/archive/reports/`.
 
 The [ML Engineer handoff](docs/ml_engineer_handoff.md#prospective-ml-work) describes the separate requirements for a point-in-time cohort and outcome data.
 
@@ -50,13 +48,13 @@ for package in p1 p2; do
 done
 ```
 
-A replacement corpus requires a new dataset scope, authenticated roster and split, and explicit decisions about whether to transfer or fit vocabularies, models, transforms and thresholds. The existing freeze authorizes the recorded corpus. [p1 provider contract](data/raw/p1/README.md) · [p2 provider contract](data/raw/p2/README.md)
+A fresh run on the same or a replacement corpus starts with a new approved roster, split and plan. The fresh command extracts Training F0–F2 and prepares the Training inputs for F3/F4. See the commands and the separate fitting and publication gates in the workflow guide. [Fresh extraction](docs/population_workflows.md#fresh-extraction) · [p1 provider contract](docs/provider-v4/p1/README.md) · [p2 provider contract](docs/provider-v4/p2/README.md)
 
-## Generate or resume the approved datasets
+## Continue the approved historical checkpoints
 
 The generation, independent artifact audit and bounded replay commands use the original checkpoint paths. In the private workspace, restore the required paths from the `data/archive/processed/` mirror to `data/processed/` before running them. For a full recovery, `cp -an data/archive/processed/. data/processed/` copies the archived paths without replacing release files. This makes `data/processed/` a private working tree until the recovery paths are separated again.
 
-Use the accepted Training base checkpoints, original private split and identity material, and approved F4 review. For frozen held-out application alone, start at `apply-freeze` with the verified Training release and its restored metadata. Reissuing the same command resumes compatible checkpoints. Use a retained matching source snapshot and accepted evidence when rebuilding a missing pre-approval Training stage. Raw CSVs alone cannot reproduce the exact frozen release.
+Use the accepted Training base checkpoints, original private split and identity material, and approved F4 review. For frozen held-out application alone, start at `apply-freeze` with the verified Training release and its restored metadata. Reissuing the same command under the original bindings resumes compatible checkpoints. The historical source snapshot and the fresh workflow have separate entry points. [Replay and continuation](docs/population_workflows.md#historical-replay-and-continuation)
 
 ```bash
 population() {

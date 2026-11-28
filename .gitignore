@@ -10,7 +10,8 @@ __pycache__/
 *.egg-info/
 
 # Restricted data and the published features delivered separately.
-/data/
+/data/*
+!/data/.gitkeep
 
 # Regenerable behavioral EDA tables and bounded event examples.
 reports/**/eda/tables/

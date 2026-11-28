@@ -7,6 +7,7 @@ The [root README](../README.md) is the operational entry point. This archive rec
 | `root/` | Historical README, [research roadmap](root/research_roadmap.md) and audit reports |
 | `docs/` | Session preflight, bounded experiment reports, scientific decisions, coverage reviews and [research timeline](docs/research_status.md) |
 | `audit/` | Superseded standalone oracles and profiling runners |
+| `source/` | [Verified source-only snapshot](source/README.md) of the original Training plan implementation |
 
 The [path index](path-index.json) maps historical paths. Some documents describe the original checkout and refer to superseded payloads. P480 and P960 aggregate findings and release identities remain in the [profiling report](docs/population_profiling_report.md). Replaying archived scripts may require the original checkout and inputs.
 

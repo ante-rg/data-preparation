@@ -17,12 +17,12 @@ The `full-training` scope uses the exact locked Training membership. Its order s
 
 ## Terminal execution and recovery
 
-Run from the repository root with the combined environment. For checkpoint-based commands, first restore the private working paths from the [Data Engineering archive](../README.md#generate-or-resume-the-approved-datasets). Logs and row-level artifacts live in owner-only processed storage. The following commands define the shared shell variables and reproduce the initial Training preparation. For the accepted Training generation or its frozen applications, use the respective pinned continuation commands below.
+Run from the repository root with the combined environment. For checkpoint-based commands, first restore the private working paths from the [Data Engineering archive](../README.md#continue-the-approved-historical-checkpoints). Logs and row-level artifacts live in owner-only processed storage. The following commands describe the initial Training preparation with its matching source snapshot and original path bindings. For the accepted Training generation or its frozen applications, use the respective pinned continuation commands below. [Replay, continuation and fresh extraction](population_workflows.md)
 
 ```bash
 umask 077
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-population_python=data/archive/processed/session_common/.f4-session-venv/bin/python
+population_python="\${population_python:-.venv-population/bin/python}"
 population_logs=data/processed/population/training-logs
 mkdir -p "$population_logs"
 population() {
