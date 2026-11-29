@@ -16,8 +16,6 @@ We extracted the financial event history of 10,000 casino accounts from the oper
 
 **5. Bonuses and currencies.** We restored bonus expiries, which the first version did not show. Every account has its currency in `account_currency.csv`, with the basis for each value; where needed, it was taken from the operator's user profiles.
 
-**6. Account selection.** Accounts with very long histories (over 300,000 events) were replaced with lighter accounts from the same base. The sample stays at 10,000 accounts and 1,000 SE.
-
 ## Versions
 
 | Version | Change |
